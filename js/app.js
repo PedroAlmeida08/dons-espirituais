@@ -171,7 +171,7 @@ function escapeHtml(str) {
 }
 
 /* ==================== NAVEGAÇÃO ENTRE SEÇÕES ==================== */
-function switchView(targetView, { scrollTop = true } = {}) {
+function switchView(targetView, { scrollTop = true, persist = true } = {}) {
   state.activeView = targetView;
 
   els.navTabs.forEach((tab) => {
@@ -194,6 +194,10 @@ function switchView(targetView, { scrollTop = true } = {}) {
     renderStep3();
   }
 
+  if (persist) {
+    saveStateToStorage();
+  }
+
   if (scrollTop) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -202,9 +206,11 @@ function switchView(targetView, { scrollTop = true } = {}) {
 function saveStateToStorage() {
   try {
     const payload = {
+      activeView: state.activeView,
       participantName: state.participantName,
       answers: state.answers,
       currentBlock: state.currentBlock,
+      chartSort: state.chartSort,
       completedAt: state.completedAt instanceof Date && !Number.isNaN(state.completedAt.getTime())
         ? state.completedAt.toISOString()
         : null,
@@ -231,6 +237,10 @@ function restoreStateFromStorage() {
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object') return;
 
+    if (['intro', 'step1', 'step2', 'step3'].includes(parsed.activeView)) {
+      state.activeView = parsed.activeView;
+    }
+
     if (typeof parsed.participantName === 'string') {
       state.participantName = parsed.participantName;
       els.participantNameIntro.value = parsed.participantName;
@@ -252,6 +262,10 @@ function restoreStateFromStorage() {
       (Number.isInteger(parsed.currentBlock) && parsed.currentBlock >= 0 && parsed.currentBlock < TOTAL_BLOCKS)
     ) {
       state.currentBlock = parsed.currentBlock;
+    }
+
+    if (parsed.chartSort === 'row' || parsed.chartSort === 'score') {
+      state.chartSort = parsed.chartSort;
     }
 
     if (typeof parsed.completedAt === 'string') {
@@ -964,13 +978,13 @@ function performResetAll() {
 
   updateProgressIndicators();
   updatePdfButtonAvailability();
-  switchView('intro');
+  switchView('intro', { persist: false });
 }
 
 function handleResetAll() {
   if (!hasUserEnteredAnyData()) {
     clearStateStorage();
-    switchView('intro');
+    switchView('intro', { persist: false });
     return;
   }
 
@@ -1121,11 +1135,13 @@ function bindEvents() {
 
   els.btnSortRow.addEventListener('click', () => {
     state.chartSort = 'row';
+    saveStateToStorage();
     renderStep2();
   });
 
   els.btnSortScore.addEventListener('click', () => {
     state.chartSort = 'score';
+    saveStateToStorage();
     renderStep2();
   });
 
@@ -1204,11 +1220,13 @@ function bindEvents() {
   });
   els.btnModalSortRow.addEventListener('click', () => {
     state.chartSort = 'row';
+    saveStateToStorage();
     renderChartModal();
     if (state.activeView === 'step2') renderStep2();
   });
   els.btnModalSortScore.addEventListener('click', () => {
     state.chartSort = 'score';
+    saveStateToStorage();
     renderChartModal();
     if (state.activeView === 'step2') renderStep2();
   });
@@ -1252,5 +1270,8 @@ function bindEvents() {
   restoreStateFromStorage();
   updateProgressIndicators();
   updatePdfButtonAvailability();
+  if (state.activeView !== 'intro') {
+    switchView(state.activeView, { scrollTop: false, persist: false });
+  }
   bindEvents();
 })(window.GiftsApp = window.GiftsApp || {});
