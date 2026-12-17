@@ -286,12 +286,12 @@
   {
     id: 55,
     row: 'A',
-    text: 'Pessoas já me disseram que transmiti mensagens oportunas e urgentes que certamente vieram diretamente do Senhor.'
+    text: 'Pessoas já me disseram que o que falei com elas veio diretamente do Senhor.'
   },
   {
     id: 56,
     row: 'B',
-    text: 'Sinto-me confiante e sem receio ao oferecer orientação e acompanhamento espiritual a um grupo de cristãos.'
+    text: 'Sinto-me confiante e não tenho medo oferecer orientação e acompanhamento espiritual a um grupo de cristãos.'
   },
   {
     id: 57,
@@ -301,12 +301,12 @@
   {
     id: 58,
     row: 'D',
-    text: 'Quando outras pessoas enfrentam um problema, com frequência consigo conduzi-las à melhor solução bíblica.'
+    text: 'Quando outras pessoas enfrentam um problema, com frequência consigo conduzi-las à melhor solução de acordo com a bíblia.'
   },
   {
     id: 59,
     row: 'E',
-    text: 'Por meio de estudo ou experiência, tenho discernido estratégias ou caminhos importantes que Deus costuma usar para expandir o Seu Reino.'
+    text: 'Por meio de estudo ou experiência, tenho recebido estratégias ou caminhos importantes que Deus costuma usar para expandir o Seu Reino.'
   },
   {
     id: 60,
@@ -326,7 +326,7 @@
   {
     id: 63,
     row: 'I',
-    text: 'Tenho gostado de realizar tarefas rotineiras que proporcionaram maior eficácia ao ministério de outras pessoas.'
+    text: 'Gosto de realizar tarefas rotineiras que ajudam o ministério de outras pessoas.'
   },
   {
     id: 64,
@@ -341,7 +341,7 @@
   {
     id: 66,
     row: 'L',
-    text: 'Pessoas que não são cristãs já comentaram que se sentem confortáveis perto de mim e que exerço influência positiva para que desenvolvam fé em Cristo.'
+    text: 'Pessoas que não são cristãs já comentaram que se sentem confortáveis perto de mim e que exerço influência positiva para que desenvolvam sua fé em Cristo.'
   },
   {
     id: 67,
