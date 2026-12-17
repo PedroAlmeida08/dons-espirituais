@@ -1,0 +1,14 @@
+# Materiais de referência protegidos por direitos autorais (nunca publicar)
+resources/
+
+# Arquivos de sistema e editores
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# Dependências e arquivos temporários eventuais
+node_modules/
+*.log
+tmp/

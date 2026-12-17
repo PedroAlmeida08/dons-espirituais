@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Descubra Seus Dons Espirituais — Questionário e Análise Ministerial</title>
+  <meta
+    name="description"
+    content="Ferramenta educacional interativa em português inspirada na metodologia de C. Peter Wagner (Descubra Seus Dons Espirituais), com preenchimento automático do Gráfico Modificado, Análise de Dons e Ministérios e exportação em PDF."
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Barra superior de privacidade e não armazenamento -->
+  <div class="privacy-topbar" role="region" aria-label="Aviso de privacidade">
+    <div class="container privacy-topbar__inner">
+      <span class="privacy-topbar__badge">Privacidade Total</span>
+      <p class="privacy-topbar__text">
+        <strong>Nenhum resultado é salvo nesta plataforma.</strong> Se você fechar ou recarregar a página sem baixar o PDF ao final, precisará refazer o questionário do zero.
+      </p>
+    </div>
+  </div>
+
+  <!-- Cabeçalho principal -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="brand">
+        <span class="brand__eyebrow">Ferramenta de Autoavaliação e Discernimento Ministerial</span>
+        <h1 class="brand__title">Questionário de Dons Espirituais</h1>
+        <p class="brand__subtitle">
+          Livremente inspirado na metodologia do <em>Questionário e Gráfico Modificado de C. Peter Wagner</em>
+          (obra <em>Descubra Seus Dons Espirituais</em>)
+        </p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn--outline" id="btn-open-glossary">
+          Glossário dos 28 Dons
+        </button>
+      </div>
+    </div>
+
+    <!-- Navegação por etapas -->
+    <nav class="step-nav" aria-label="Etapas do questionário">
+      <div class="container step-nav__list" role="tablist">
+        <button
+          type="button"
+          class="step-nav__item is-active"
+          data-target="intro"
+          role="tab"
+          aria-selected="true"
+          id="tab-intro"
+        >
+          <span class="step-nav__num">0</span>
+          <span class="step-nav__label">Início e Orientações</span>
+        </button>
+        <button
+          type="button"
+          class="step-nav__item"
+          data-target="step1"
+          role="tab"
+          aria-selected="false"
+          id="tab-step1"
+        >
+          <span class="step-nav__num">1</span>
+          <span class="step-nav__label">Passo 1: Questionário <small id="nav-progress-pill">0/135</small></span>
+        </button>
+        <button
+          type="button"
+          class="step-nav__item"
+          data-target="step2"
+          role="tab"
+          aria-selected="false"
+          id="tab-step2"
+        >
+          <span class="step-nav__num">2</span>
+          <span class="step-nav__label">Passo 2: Gráfico (A–AA)</span>
+        </button>
+        <button
+          type="button"
+          class="step-nav__item"
+          data-target="step3"
+          role="tab"
+          aria-selected="false"
+          id="tab-step3"
+        >
+          <span class="step-nav__num">3</span>
+          <span class="step-nav__label">Passo 3: Análise e PDF</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-content container">
+    <!-- ==================== SEÇÃO 0: INÍCIO E ORIENTAÇÕES ==================== -->
+    <section id="view-intro" class="view is-visible" aria-labelledby="tab-intro">
+      <div class="alert-box alert-box--warning" role="alert">
+        <div class="alert-box__icon" aria-hidden="true">!</div>
+        <div class="alert-box__body">
+          <h2 class="alert-box__title">Atenção antes de começar: seus dados não ficam salvos</h2>
+          <p>
+            Esta página funciona <strong>100% na memória temporária da sua aba atual</strong>, sem banco de dados, sem cookies e sem armazenamento local.
+            Ao concluir o questionário e a reflexão, <strong>baixe o arquivo PDF</strong> com o seu resultado (que registrará a data e o horário da realização).
+            Caso saia da página sem salvar o PDF, todas as respostas serão apagadas e será necessário refazer o teste desde a pergunta 1.
+          </p>
+        </div>
+      </div>
+
+      <div class="intro-grid">
+        <article class="card">
+          <h2 class="card__title">Como funciona esta avaliação</h2>
+          <ol class="steps-overview">
+            <li>
+              <strong>Passo 1 — 135 Afirmações Práticas:</strong>
+              Avalie em que medida cada frase corresponde à sua vivência real usando a escala de <strong>0 a 3 pontos</strong>.
+            </li>
+            <li>
+              <strong>Passo 2 — Gráfico Modificado de Wagner (Automático):</strong>
+              A plataforma distribui e soma automaticamente suas respostas nas <strong>27 linhas de dons (A até AA)</strong>, com pontuação de 0 a 15 em cada dom.
+            </li>
+            <li>
+              <strong>Passo 3 — Análise de Dons e Ministérios:</strong>
+              O <strong>Tópico 1</strong> (Dons Dominantes e Secundários) é preenchido automaticamente, e você poderá responder aos <strong>Tópicos 2 a 6</strong> diretamente na página antes de baixar seu relatório completo em <strong>PDF datado</strong>.
+            </li>
+          </ol>
+
+          <div class="participant-box">
+            <label for="participant-name" class="field-label">
+              Seu nome <span class="field-optional">(opcional)</span>
+            </label>
+            <input
+              type="text"
+              id="participant-name"
+              class="text-input"
+              maxlength="100"
+              autocomplete="off"
+              placeholder="Ex.: João Silva"
+            />
+            <p class="field-help">
+              Usado exclusivamente para identificar o cabeçalho do seu PDF gerado no seu dispositivo.
+              <strong>Nenhum nome, resposta ou resultado é enviado ou guardado na plataforma.</strong>
+            </p>
+          </div>
+
+          <div class="cta-row">
+            <button type="button" class="btn btn--primary btn--lg" id="btn-start-questionnaire">
+              Iniciar Passo 1 (Perguntas 1 a 135)
+            </button>
+            <button type="button" class="btn btn--ghost" id="btn-intro-glossary">
+              Consultar Glossário dos 28 Dons
+            </button>
+          </div>
+        </article>
+
+        <aside class="intro-sidebar">
+          <article class="card card--subtle">
+            <h3 class="card__subtitle">Recomendações importantes antes de responder</h3>
+            <ul class="bullet-list">
+              <li>
+                <strong>Responda pela experiência real, não pelo ideal:</strong>
+                Não marque o que você acha que <em>deveria</em> viver ou o que <em>gostaria</em> que acontecesse no futuro. Avalie com sinceridade sua trajetória até hoje.
+              </li>
+              <li>
+                <strong>Confie na primeira impressão honesta:</strong>
+                Na maioria das perguntas, a primeira resposta que vier à mente costuma ser a mais fiel à realidade.
+              </li>
+              <li>
+                <strong>Ponto de partida, não veredito final:</strong>
+                Os dons com maior pontuação indicam um excelente ponto de partida para oração, estudo bíblico, experimentação prática e confirmação junto ao Corpo de Cristo.
+              </li>
+              <li>
+                <strong>Novos convertidos ou jovens na fé:</strong>
+                Se você tem pouca vivência ministerial acumulada, encare o resultado com leveza e refaça a avaliação futuramente conforme novas experiências surgirem.
+              </li>
+              <li>
+                <strong>Nota sobre os 28 dons:</strong>
+                O glossário apresenta <strong>28 dons espirituais</strong>, porém o questionário avalia <strong>27 dons</strong> (o dom de <em>Martírio</em> consta no glossário para estudo, mas não é pontuado nas 135 questões).
+              </li>
+            </ul>
+          </article>
+
+          <article class="card card--attribution">
+            <h3 class="card__subtitle">Inspiração e Créditos Bibliográficos</h3>
+            <p>
+              Esta aplicação é uma ferramenta educacional independente e sem fins lucrativos, livremente inspirada na metodologia do
+              <strong>Questionário Modificado de C. Peter Wagner</strong> (desenvolvido originalmente a partir dos estudos de <strong>Richard F. Houts</strong>),
+              apresentada no livro <em>Descubra Seus Dons Espirituais</em> (<em>Discover Your Spiritual Gifts</em>).
+            </p>
+            <p class="mb-0">
+              Todos os textos das afirmações e verbetes desta plataforma foram reescritos com redação própria em português para fins de estudo pessoal e comunitário.
+              Recomendamos fortemente a leitura integral da obra original de C. Peter Wagner para aprofundamento teológico e ministerial.
+            </p>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== SEÇÃO 1: PASSO 1 (1 A 135) ==================== -->
+    <section id="view-step1" class="view" aria-labelledby="tab-step1" hidden>
+      <!-- Cabeçalho fixo de progresso e escala -->
+      <div class="quiz-sticky-bar">
+        <div class="quiz-progress-row">
+          <div class="quiz-progress-info">
+            <strong>Progresso do Passo 1:</strong>
+            <span id="quiz-progress-text">0 de 135 respondidas (0%)</span>
+          </div>
+          <div class="quiz-controls">
+            <label class="checkbox-pill">
+              <input type="checkbox" id="filter-unanswered" />
+              <span>Mostrar apenas em branco</span>
+            </label>
+            <button type="button" class="btn btn--sm btn--outline" id="btn-jump-unanswered">
+              Ir para próxima em branco
+            </button>
+          </div>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="quiz-progress-bar" style="width: 0%"></div>
+        </div>
+        <div class="scale-legend" aria-label="Legenda da escala de pontuação">
+          <span class="scale-legend__item"><strong>3 = Muito</strong> (Forte vivência)</span>
+          <span class="scale-legend__item"><strong>2 = Moderadamente</strong> (Algumas vezes)</span>
+          <span class="scale-legend__item"><strong>1 = Pouco</strong> (Raramente)</span>
+          <span class="scale-legend__item"><strong>0 = Nada</strong> (Não se aplica)</span>
+        </div>
+      </div>
+
+      <!-- Paginação em 5 blocos de 27 perguntas -->
+      <div class="block-tabs" role="navigation" aria-label="Blocos de perguntas" id="block-tabs">
+        <!-- Preenchido via JS -->
+      </div>
+
+      <!-- Lista de questões -->
+      <div id="questions-container" class="questions-list">
+        <!-- Renderizado via JS -->
+      </div>
+
+      <!-- Rodapé de navegação entre blocos -->
+      <div class="quiz-footer-nav">
+        <button type="button" class="btn btn--outline" id="btn-prev-block">
+          &larr; Bloco Anterior
+        </button>
+        <div class="quiz-footer-center" id="block-status-label">Bloco 1 de 5</div>
+        <button type="button" class="btn btn--primary" id="btn-next-block">
+          Próximo Bloco &rarr;
+        </button>
+      </div>
+
+      <!-- Caixa de conclusão do Passo 1 -->
+      <div class="card finish-step1-card">
+        <div>
+          <h3 class="card__subtitle mb-xs">Concluiu as 135 afirmações?</h3>
+          <p class="text-muted mb-0" id="finish-step1-hint">
+            Responda todas as 135 afirmações para gerar o Gráfico Modificado de Wagner completo e preencher automaticamente o Tópico 1 da Análise.
+          </p>
+        </div>
+        <div class="finish-step1-actions">
+          <button type="button" class="btn btn--accent btn--lg" id="btn-finish-step1">
+            Calcular Gráfico e Avançar ao Passo 2
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEÇÃO 2: PASSO 2 (GRÁFICO MODIFICADO) ==================== -->
+    <section id="view-step2" class="view" aria-labelledby="tab-step2" hidden>
+      <div id="step2-incomplete-banner" class="alert-box alert-box--info" hidden>
+        <div class="alert-box__icon" aria-hidden="true">i</div>
+        <div class="alert-box__body">
+          <h3 class="alert-box__title">Questionário ainda incompleto</h3>
+          <p class="mb-xs" id="step2-incomplete-text"></p>
+          <button type="button" class="btn btn--sm btn--outline" id="btn-return-unanswered-from-step2">
+            Voltar e responder questões pendentes
+          </button>
+        </div>
+      </div>
+
+      <div class="section-header-card card">
+        <div class="section-header-top">
+          <div>
+            <span class="section-eyebrow">Passo 2 — Preenchimento Automático</span>
+            <h2 class="card__title">Gráfico Modificado de Wagner (Linhas A a AA)</h2>
+            <p class="text-muted mb-0">
+              Cada linha soma automaticamente as 5 afirmações correspondentes ao respectivo dom espiritual
+              (<strong>Muito = 3</strong>, <strong>Moderadamente = 2</strong>, <strong>Pouco = 1</strong>, <strong>Nada = 0</strong>),
+              totalizando de <strong>0 a 15 pontos</strong>. Clique em qualquer dom para ler sua definição e base bíblica.
+            </p>
+          </div>
+          <div class="timestamp-pill" id="step2-timestamp-box">
+            <span class="timestamp-pill__label">Horário do cálculo</span>
+            <strong id="step2-timestamp-value">Em preenchimento</strong>
+          </div>
+        </div>
+
+        <div class="chart-toolbar">
+          <div class="segmented-control" role="group" aria-label="Ordenação do gráfico">
+            <button type="button" class="segmented-control__btn is-active" data-sort="row" id="btn-sort-row">
+              Ordem Original (A &rarr; AA)
+            </button>
+            <button type="button" class="segmented-control__btn" data-sort="score" id="btn-sort-score">
+              Ranking por Pontuação (Maior &rarr; Menor)
+            </button>
+          </div>
+          <div class="chart-toolbar__actions">
+            <button type="button" class="btn btn--primary" id="btn-go-step3">
+              Avançar ao Passo 3: Análise e PDF &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card table-card">
+        <div class="table-responsive">
+          <table class="wagner-table" aria-label="Gráfico Modificado de Wagner">
+            <thead>
+              <tr>
+                <th scope="col" class="col-row">Linha</th>
+                <th scope="col" colspan="5" class="col-statements">Afirmações e Pontos (0 a 3)</th>
+                <th scope="col" class="col-total">Total</th>
+                <th scope="col" class="col-bar">Proporção (0–15)</th>
+                <th scope="col" class="col-gift">Dom Espiritual</th>
+              </tr>
+            </thead>
+            <tbody id="wagner-chart-tbody">
+              <!-- Preenchido automaticamente via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEÇÃO 3: PASSO 3 (ANÁLISE + PDF) ==================== -->
+    <section id="view-step3" class="view" aria-labelledby="tab-step3" hidden>
+      <div id="step3-incomplete-banner" class="alert-box alert-box--info" hidden>
+        <div class="alert-box__icon" aria-hidden="true">i</div>
+        <div class="alert-box__body">
+          <h3 class="alert-box__title">Atenção: há questões em branco no Passo 1</h3>
+          <p class="mb-xs" id="step3-incomplete-text"></p>
+          <button type="button" class="btn btn--sm btn--outline" id="btn-return-unanswered-from-step3">
+            Completar questões faltantes
+          </button>
+        </div>
+      </div>
+
+      <div class="section-header-card card">
+        <div class="section-header-top">
+          <div>
+            <span class="section-eyebrow">Passo 3 — Discernimento Prático</span>
+            <h2 class="card__title">Análise de Dons e Ministérios</h2>
+            <p class="text-muted mb-0">
+              O <strong>Tópico 1</strong> foi preenchido automaticamente a partir do seu gráfico.
+              Preencha os <strong>Tópicos 2 a 6</strong> abaixo para consolidar sua reflexão e baixe seu relatório completo em PDF.
+            </p>
+          </div>
+          <div class="header-export-cta">
+            <button type="button" class="btn btn--accent" id="btn-download-pdf-top">
+              Baixar Resultado em PDF
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tópico 1: Automático -->
+      <article class="card topic-card">
+        <div class="topic-card__header">
+          <span class="topic-badge">Tópico 1 • Automático</span>
+          <h3 class="card__title mb-xs">1. Conjunto Preliminar de Dons (Dominantes e Secundários)</h3>
+          <p class="text-muted mb-0" id="topic1-description"></p>
+        </div>
+
+        <div class="clusters-grid">
+          <div class="cluster-panel cluster-panel--dominant">
+            <div class="cluster-panel__head">
+              <h4>Dons Dominantes</h4>
+              <span class="cluster-panel__meta">Maiores pontuações</span>
+            </div>
+            <div id="dominant-gifts-list" class="cluster-list">
+              <!-- Preenchido via JS -->
+            </div>
+          </div>
+
+          <div class="cluster-panel cluster-panel--subordinate">
+            <div class="cluster-panel__head">
+              <h4>Dons Secundários</h4>
+              <span class="cluster-panel__meta">Pontuações seguintes</span>
+            </div>
+            <div id="subordinate-gifts-list" class="cluster-list">
+              <!-- Preenchido via JS -->
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tópicos 2 a 6: Preenchidos pelo usuário -->
+      <form id="step3-form" class="topics-form" novalidate>
+        <!-- Tópico 2 -->
+        <article class="card topic-card">
+          <span class="topic-badge topic-badge--editable">Tópico 2 • Preenchimento Pessoal</span>
+          <label for="step3-topic2" class="topic-label" id="label-topic2"></label>
+          <textarea
+            id="step3-topic2"
+            class="textarea-input"
+            rows="4"
+          ></textarea>
+        </article>
+
+        <!-- Tópico 3 -->
+        <article class="card topic-card">
+          <span class="topic-badge topic-badge--editable">Tópico 3 • Preenchimento Pessoal</span>
+          <label for="step3-topic3" class="topic-label" id="label-topic3"></label>
+          <textarea
+            id="step3-topic3"
+            class="textarea-input"
+            rows="4"
+          ></textarea>
+        </article>
+
+        <!-- Tópico 4 -->
+        <article class="card topic-card">
+          <span class="topic-badge topic-badge--editable">Tópico 4 • Preenchimento Pessoal</span>
+          <fieldset class="vocational-fieldset">
+            <legend class="topic-label" id="label-topic4"></legend>
+            <div id="topic4-options" class="radio-cards">
+              <!-- Opções renderizadas via JS -->
+            </div>
+          </fieldset>
+          <div class="mt-sm">
+            <label for="step3-topic4-notes" class="field-label-sm">Complemento / contexto vocacional (opcional):</label>
+            <input
+              type="text"
+              id="step3-topic4-notes"
+              class="text-input"
+              maxlength="220"
+            />
+          </div>
+        </article>
+
+        <!-- Tópico 5 -->
+        <article class="card topic-card">
+          <span class="topic-badge topic-badge--editable">Tópico 5 • Preenchimento Pessoal</span>
+          <label for="step3-topic5" class="topic-label" id="label-topic5"></label>
+          <textarea
+            id="step3-topic5"
+            class="textarea-input"
+            rows="5"
+          ></textarea>
+        </article>
+
+        <!-- Tópico 6 -->
+        <article class="card topic-card">
+          <span class="topic-badge topic-badge--editable">Tópico 6 • Confirmação Comunitária</span>
+          <label for="step3-topic6" class="topic-label" id="label-topic6"></label>
+          <textarea
+            id="step3-topic6"
+            class="textarea-input"
+            rows="5"
+          ></textarea>
+          <p class="field-help mt-xs mb-0">
+            Dica: se preferir conversar com líderes, familiares e irmãos da igreja depois, você já pode baixar o PDF agora — o documento incluirá espaço pautado para anotações futuras.
+          </p>
+        </article>
+      </form>
+
+      <!-- O Próximo Passo & Exportação Final -->
+      <article class="card export-final-card">
+        <div class="alert-box alert-box--warning mb-md">
+          <div class="alert-box__icon" aria-hidden="true">!</div>
+          <div class="alert-box__body">
+            <h3 class="alert-box__title">Salve o seu PDF antes de sair desta página!</h3>
+            <p class="mb-0">
+              Reforçamos que <strong>o seu resultado não fica armazenado na plataforma</strong>.
+              Salve agora o arquivo PDF no seu celular ou computador; caso contrário, ao fechar a aba você perderá o preenchimento e precisará refazer o teste do zero.
+            </p>
+          </div>
+        </div>
+
+        <div class="export-final-grid">
+          <div>
+            <h3 class="card__title mb-xs">Baixar Relatório Completo em PDF</h3>
+            <p class="text-muted">
+              O PDF gerado registrará <strong>a data e o horário exatos</strong> da realização do teste, seu Gráfico Modificado completo (linhas A a AA),
+              as definições dos seus Dons Dominantes e Secundários e todas as suas respostas dos Tópicos 1 a 6 do Passo 3.
+            </p>
+            <div class="export-meta-preview">
+              <div>
+                <span class="export-meta-label">Participante no PDF:</span>
+                <input
+                  type="text"
+                  id="participant-name-step3"
+                  class="text-input text-input--compact"
+                  maxlength="100"
+                  autocomplete="off"
+                  placeholder="Opcional — digite seu nome se desejar no PDF"
+                />
+              </div>
+              <div>
+                <span class="export-meta-label">Registro de Data e Horário:</span>
+                <strong id="export-timestamp-preview">Será registrado na conclusão/emissão</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="export-final-actions">
+            <button type="button" class="btn btn--accent btn--lg btn--block" id="btn-download-pdf-bottom">
+              Baixar PDF com Data e Horário
+            </button>
+            <button type="button" class="btn btn--outline btn--block" id="btn-print-report">
+              Imprimir Página / Salvar via Impressão
+            </button>
+            <button type="button" class="btn btn--ghost btn--block text-danger" id="btn-reset-all">
+              Limpar Tudo e Reiniciar do Zero
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__credits">
+        <strong>Créditos e Inspiração:</strong> Aplicação web educacional independente inspirada na metodologia de avaliação de dons espirituais de
+        <strong>C. Peter Wagner</strong> (<em>Descubra Seus Dons Espirituais</em> / <em>Discover Your Spiritual Gifts</em>, Questionário Modificado de Wagner-Houts).
+        Textos reescritos em português para fins de estudo. Recomendamos a aquisição do livro original para estudo completo.
+      </p>
+      <p class="site-footer__privacy">
+        <strong>Política de Dados:</strong> 100% executado localmente no seu navegador • Nenhum dado pessoal ou resultado é coletado, transmitido ou salvo.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Modal / Gaveta do Glossário dos 28 Dons -->
+  <div class="modal-backdrop" id="glossary-modal" hidden aria-hidden="true">
+    <div class="modal-drawer" role="dialog" aria-modal="true" aria-labelledby="glossary-modal-title">
+      <div class="modal-drawer__header">
+        <div>
+          <span class="section-eyebrow">Referência Conceitual e Bíblica</span>
+          <h2 id="glossary-modal-title" class="modal-drawer__title">Glossário dos 28 Dons Espirituais</h2>
+        </div>
+        <button type="button" class="btn-close" id="btn-close-glossary" aria-label="Fechar glossário">
+          &times;
+        </button>
+      </div>
+
+      <div class="modal-drawer__Search">
+        <input
+          type="search"
+          id="glossary-search"
+          class="text-input"
+          placeholder="Buscar dom pelo nome, palavra-chave ou referência bíblica..."
+          aria-label="Buscar no glossário"
+        />
+      </div>
+
+      <div class="modal-drawer__body" id="glossary-list">
+        <!-- Renderizado via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Bibliotecas locais para geração determinística de PDF offline/client-side -->
+  <script src="js/vendor/jspdf.umd.min.js"></script>
+  <script src="js/vendor/jspdf.plugin.autotable.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
