@@ -291,7 +291,7 @@
   {
     id: 56,
     row: 'B',
-    text: 'Sinto-me confiante e não tenho medo oferecer orientação e acompanhamento espiritual a um grupo de cristãos.'
+    text: 'Sinto-me confiante e não tenho medo de oferecer orientação e acompanhamento espiritual a um grupo de cristãos.'
   },
   {
     id: 57,
@@ -301,7 +301,7 @@
   {
     id: 58,
     row: 'D',
-    text: 'Quando outras pessoas enfrentam um problema, com frequência consigo conduzi-las à melhor solução de acordo com a bíblia.'
+    text: 'Quando outras pessoas enfrentam um problema, com frequência consigo conduzi-las à melhor solução de acordo com a Bíblia.'
   },
   {
     id: 59,
