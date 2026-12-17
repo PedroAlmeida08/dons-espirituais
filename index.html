@@ -6,10 +6,10 @@
   <title>Descubra Seus Dons Espirituais — Questionário e Análise Ministerial</title>
   <meta
     name="description"
-    content="Ferramenta educacional interativa em português inspirada na metodologia de C. Peter Wagner (Descubra Seus Dons Espirituais), com preenchimento automático do Gráfico Modificado, Análise de Dons e Ministérios e exportação em PDF."
+    content="Ferramenta educacional interativa em português inspirada na metodologia de C. Peter Wagner (Descubra Seus Dons Espirituais), com preenchimento automático da Tabela de Dons, Análise de Dons e Ministérios e exportação em PDF."
   />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="css/styles.css?v=5" />
+  <link rel="stylesheet" href="css/styles.css?v=6" />
 </head>
 <body>
   <!-- Cabeçalho principal -->
@@ -63,7 +63,7 @@
           id="tab-step2"
         >
           <span class="step-nav__num">2</span>
-          <span class="step-nav__label">Passo 2: Gráfico (A–AA)</span>
+          <span class="step-nav__label">Passo 2: Tabela de Dons</span>
         </button>
         <button
           type="button"
@@ -225,18 +225,18 @@
         <div>
           <h3 class="card__subtitle mb-xs">Concluiu as 135 afirmações?</h3>
           <p class="text-muted mb-0" id="finish-step1-hint">
-            Responda todas as 135 afirmações para gerar o Gráfico Modificado de Wagner completo e preencher automaticamente o Tópico 1 da Análise.
+            Responda todas as 135 afirmações para gerar a Tabela de Dons completa e preencher automaticamente o Tópico 1 da Análise.
           </p>
         </div>
         <div class="finish-step1-actions">
           <button type="button" class="btn btn--accent btn--lg" id="btn-finish-step1">
-            Calcular Gráfico e Avançar ao Passo 2
+            Calcular Tabela de Dons e Avançar ao Passo 2
           </button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SEÇÃO 2: PASSO 2 (GRÁFICO MODIFICADO) ==================== -->
+    <!-- ==================== SEÇÃO 2: PASSO 2 (TABELA DE DONS) ==================== -->
     <section id="view-step2" class="view" aria-labelledby="tab-step2" hidden>
       <div id="step2-incomplete-banner" class="alert-box alert-box--info" hidden>
         <div class="alert-box__icon" aria-hidden="true">i</div>
@@ -253,7 +253,7 @@
         <div class="section-header-top">
           <div>
             <span class="section-eyebrow">Passo 2 — Preenchimento Automático</span>
-            <h2 class="card__title">Gráfico Modificado de Wagner (Linhas A a AA)</h2>
+            <h2 class="card__title">Tabela de Dons (Linhas A a AA)</h2>
             <p class="text-muted mb-0">
               Cada linha soma automaticamente as 5 afirmações correspondentes ao respectivo dom espiritual
               (<strong>Nada = 0</strong>, <strong>Pouco = 1</strong>, <strong>Moderadamente = 2</strong>, <strong>Muito = 3</strong>),
@@ -267,7 +267,7 @@
         </div>
 
         <div class="chart-toolbar">
-          <div class="segmented-control" role="group" aria-label="Ordenação do gráfico">
+          <div class="segmented-control" role="group" aria-label="Ordenação da tabela de dons">
             <button type="button" class="segmented-control__btn is-active" data-sort="row" id="btn-sort-row">
               Ordem Original (A &rarr; AA)
             </button>
@@ -285,7 +285,7 @@
 
       <div class="card table-card">
         <div class="table-responsive">
-          <table class="wagner-table" aria-label="Gráfico Modificado de Wagner">
+          <table class="wagner-table" aria-label="Tabela de Dons">
             <thead>
               <tr>
                 <th scope="col" class="col-row">Linha</th>
@@ -322,7 +322,7 @@
             <span class="section-eyebrow">Passo 3 — Discernimento Prático</span>
             <h2 class="card__title">Análise de Dons e Ministérios</h2>
             <p class="text-muted mb-0">
-              O <strong>Tópico 1</strong> foi preenchido automaticamente a partir do seu gráfico.
+              O <strong>Tópico 1</strong> foi preenchido automaticamente a partir da sua Tabela de Dons.
               Preencha os <strong>Tópicos 2 a 6</strong> abaixo para consolidar sua reflexão e baixe seu relatório completo em PDF.
             </p>
           </div>
@@ -567,6 +567,34 @@
 
       <div class="modal-drawer__body" id="glossary-list">
         <!-- Renderizado via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Personalizado de Confirmação / Aviso -->
+  <div class="modal-backdrop modal-backdrop--center" id="confirm-modal" hidden aria-hidden="true">
+    <div
+      class="modal-dialog modal-dialog--sm"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="confirm-modal-title"
+      aria-describedby="confirm-modal-message"
+    >
+      <div class="modal-drawer__header">
+        <div>
+          <span class="section-eyebrow" id="confirm-modal-eyebrow">Confirmação</span>
+          <h2 id="confirm-modal-title" class="modal-drawer__title"></h2>
+        </div>
+        <button type="button" class="btn-close" id="btn-close-confirm-modal" aria-label="Fechar aviso">
+          &times;
+        </button>
+      </div>
+      <div class="modal-dialog__body">
+        <p id="confirm-modal-message" class="confirm-modal__message"></p>
+      </div>
+      <div class="modal-dialog__footer">
+        <button type="button" class="btn btn--outline" id="btn-confirm-modal-cancel">Cancelar</button>
+        <button type="button" class="btn btn--primary" id="btn-confirm-modal-ok">Confirmar</button>
       </div>
     </div>
   </div>

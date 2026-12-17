@@ -40,8 +40,10 @@ function pdfSafe(input) {
 }) {
   const jspdfNs = window.jspdf;
   if (!jspdfNs || !jspdfNs.jsPDF) {
-    window.alert('Não foi possível carregar o gerador de PDF local. Tente usar a opção "Imprimir Página / Salvar via Impressão".');
-    return;
+    return {
+      ok: false,
+      error: 'Não foi possível carregar o gerador de PDF local. Recarregue a página e tente novamente.'
+    };
   }
 
   const { jsPDF } = jspdfNs;
@@ -106,7 +108,7 @@ function pdfSafe(input) {
   doc.setFontSize(8.8);
   doc.setTextColor(219, 228, 239);
   doc.text(
-    pdfSafe('Inspirado na metodologia do Questionário e Gráfico Modificado de C. Peter Wagner (Descubra Seus Dons Espirituais)'),
+    pdfSafe('Inspirado na metodologia de C. Peter Wagner (Descubra Seus Dons Espirituais)'),
     marginX + 5,
     cursorY + 14.5
   );
@@ -323,6 +325,7 @@ function pdfSafe(input) {
 
     const filename = `resultado-dons-espirituais-${dt.fileSlug}.pdf`;
     doc.save(filename);
+    return { ok: true };
   }
 
   App.exportResultsToPdf = exportResultsToPdf;

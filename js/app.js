@@ -117,7 +117,14 @@ const els = {
   chartModalStatus: document.getElementById('chart-modal-status'),
   btnModalSortRow: document.getElementById('btn-modal-sort-row'),
   btnModalSortScore: document.getElementById('btn-modal-sort-score'),
-  chartModalTbody: document.getElementById('chart-modal-tbody')
+  chartModalTbody: document.getElementById('chart-modal-tbody'),
+  confirmModal: document.getElementById('confirm-modal'),
+  confirmModalEyebrow: document.getElementById('confirm-modal-eyebrow'),
+  confirmModalTitle: document.getElementById('confirm-modal-title'),
+  confirmModalMessage: document.getElementById('confirm-modal-message'),
+  btnCloseConfirmModal: document.getElementById('btn-close-confirm-modal'),
+  btnConfirmModalCancel: document.getElementById('btn-confirm-modal-cancel'),
+  btnConfirmModalOk: document.getElementById('btn-confirm-modal-ok')
 };
 
 /* ==================== UTILITÁRIOS DE ESTADO ==================== */
@@ -296,7 +303,7 @@ function updateProgressIndicators() {
   if (remaining === 0) {
     ensureTimestampIfComplete();
     const formatted = formatDateTimePtBR(state.completedAt);
-    els.finishStep1Hint.innerHTML = `<strong>Todas as 135 afirmações foram respondidas!</strong> Conclusão registrada em <strong>${escapeHtml(formatted.human)}</strong>. Avance para visualizar seu Gráfico Modificado e a Análise de Dons.`;
+    els.finishStep1Hint.innerHTML = `<strong>Todas as 135 afirmações foram respondidas!</strong> Conclusão registrada em <strong>${escapeHtml(formatted.human)}</strong>. Avance para visualizar sua Tabela de Dons e a Análise de Dons.`;
   } else {
     els.finishStep1Hint.textContent = `Faltam ${remaining} ${remaining === 1 ? 'afirmação' : 'afirmações'} para completar as 135 questões do teste.`;
   }
@@ -719,8 +726,65 @@ function renderGlossary(searchTerm = '', focusGiftId = null) {
 }
 
 function syncBodyScrollLock() {
-  const anyModalOpen = !els.glossaryModal.hidden || !els.chartModal.hidden;
+  const anyModalOpen = !els.glossaryModal.hidden || !els.chartModal.hidden || !els.confirmModal.hidden;
   document.body.style.overflow = anyModalOpen ? 'hidden' : '';
+}
+
+let activeConfirmDialog = null;
+
+function openConfirmDialog({
+  eyebrow = 'Confirmação',
+  title = '',
+  message = '',
+  confirmLabel = 'Confirmar',
+  cancelLabel = 'Cancelar',
+  variant = 'primary',
+  showCancel = true,
+  onConfirm = null,
+  onCancel = null
+}) {
+  activeConfirmDialog = { onConfirm, onCancel };
+
+  els.confirmModalEyebrow.textContent = eyebrow;
+  els.confirmModalTitle.textContent = title;
+  els.confirmModalMessage.textContent = message;
+
+  els.btnConfirmModalOk.textContent = confirmLabel;
+  els.btnConfirmModalOk.classList.remove('btn--primary', 'btn--accent', 'btn--danger');
+  if (variant === 'danger') {
+    els.btnConfirmModalOk.classList.add('btn--danger');
+  } else if (variant === 'accent') {
+    els.btnConfirmModalOk.classList.add('btn--accent');
+  } else {
+    els.btnConfirmModalOk.classList.add('btn--primary');
+  }
+
+  els.btnConfirmModalCancel.textContent = cancelLabel;
+  if (showCancel) {
+    els.btnConfirmModalCancel.hidden = false;
+    els.btnConfirmModalCancel.removeAttribute('hidden');
+  } else {
+    els.btnConfirmModalCancel.hidden = true;
+    els.btnConfirmModalCancel.setAttribute('hidden', '');
+  }
+
+  els.confirmModal.hidden = false;
+  els.confirmModal.removeAttribute('hidden');
+  els.confirmModal.setAttribute('aria-hidden', 'false');
+  syncBodyScrollLock();
+
+  requestAnimationFrame(() => {
+    const focusTarget = showCancel ? els.btnConfirmModalCancel : els.btnConfirmModalOk;
+    focusTarget.focus({ preventScroll: true });
+  });
+}
+
+function closeConfirmDialog() {
+  activeConfirmDialog = null;
+  els.confirmModal.hidden = true;
+  els.confirmModal.setAttribute('hidden', '');
+  els.confirmModal.setAttribute('aria-hidden', 'true');
+  syncBodyScrollLock();
 }
 
 function renderChartModal() {
@@ -807,7 +871,7 @@ function handlePdfDownload() {
   const giftScores = calculateGiftScores(state.answers);
   const classification = classifyDominantAndSubordinate(giftScores);
 
-  exportResultsToPdf({
+  const exportResult = exportResultsToPdf({
     participantName: state.participantName.trim(),
     timestamp: exportDate,
     answeredCount: answered,
@@ -817,40 +881,48 @@ function handlePdfDownload() {
     step3: { ...state.step3 }
   });
 
+  if (exportResult && exportResult.ok === false) {
+    openConfirmDialog({
+      eyebrow: 'Aviso',
+      title: 'Não foi possível gerar o PDF',
+      message: exportResult.error,
+      confirmLabel: 'Entendi',
+      showCancel: false,
+      variant: 'primary'
+    });
+    return;
+  }
+
   if (state.activeView === 'step3') {
     els.exportTimestampPreview.textContent = formatDateTimePtBR(exportDate).human;
   }
 }
 
 function handleClearStep1Answers() {
-  if (getAnsweredCount() === 0) return;
+  const answered = getAnsweredCount();
+  if (answered === 0) return;
 
-  const confirmed = window.confirm(
-    'Tem certeza de que deseja apagar todas as respostas das 135 afirmações do Passo 1? Esta ação não pode ser desfeita.'
-  );
-  if (!confirmed) return;
+  openConfirmDialog({
+    eyebrow: 'Atenção',
+    title: 'Apagar respostas do Passo 1',
+    message: `Você está prestes a apagar ${answered} de ${TOTAL_QUESTIONS} ${answered === 1 ? 'resposta preenchida' : 'respostas preenchidas'} no Passo 1. Esta ação não pode ser desfeita.`,
+    confirmLabel: 'Apagar respostas',
+    cancelLabel: 'Cancelar',
+    variant: 'danger',
+    onConfirm: () => {
+      state.answers = {};
+      state.completedAt = null;
+      state.onlyUnanswered = false;
+      els.filterUnanswered.checked = false;
 
-  state.answers = {};
-  state.completedAt = null;
-  state.onlyUnanswered = false;
-  els.filterUnanswered.checked = false;
-
-  saveStateToStorage();
-  renderStep1();
-  updatePdfButtonAvailability();
+      saveStateToStorage();
+      renderStep1();
+      updatePdfButtonAvailability();
+    }
+  });
 }
 
-function handleResetAll() {
-  if (!hasUserEnteredAnyData()) {
-    clearStateStorage();
-    switchView('intro');
-    return;
-  }
-  const confirmed = window.confirm(
-    'Tem certeza de que deseja apagar todas as respostas e reflexões atuais para reiniciar do zero? Esta ação não pode ser desfeita.'
-  );
-  if (!confirmed) return;
-
+function performResetAll() {
   state.participantName = '';
   state.answers = {};
   state.currentBlock = 0;
@@ -893,6 +965,30 @@ function handleResetAll() {
   updateProgressIndicators();
   updatePdfButtonAvailability();
   switchView('intro');
+}
+
+function handleResetAll() {
+  if (!hasUserEnteredAnyData()) {
+    clearStateStorage();
+    switchView('intro');
+    return;
+  }
+
+  const answered = getAnsweredCount();
+  const message =
+    answered > 0
+      ? `Você está prestes a apagar ${answered} de ${TOTAL_QUESTIONS} ${answered === 1 ? 'resposta do Passo 1' : 'respostas do Passo 1'}, além do nome informado e das reflexões do Passo 3. Esta ação não pode ser desfeita.`
+      : 'Você está prestes a apagar o nome informado e as reflexões preenchidas no Passo 3 para reiniciar do zero. Esta ação não pode ser desfeita.';
+
+  openConfirmDialog({
+    eyebrow: 'Atenção',
+    title: 'Limpar tudo e reiniciar do zero',
+    message,
+    confirmLabel: 'Limpar tudo',
+    cancelLabel: 'Cancelar',
+    variant: 'danger',
+    onConfirm: performResetAll
+  });
 }
 
 /* ==================== REGISTRO DE EVENTOS ==================== */
@@ -1003,16 +1099,19 @@ function bindEvents() {
     const answered = getAnsweredCount();
     if (answered < TOTAL_QUESTIONS) {
       const missing = TOTAL_QUESTIONS - answered;
-      const goToMissing = window.confirm(
-        `Ainda faltam ${missing} ${missing === 1 ? 'afirmação' : 'afirmações'} para completar as 135 questões.\n\nClique em "OK" para ir diretamente à próxima questão em branco, ou em "Cancelar" para ver o gráfico parcial assim mesmo.`
-      );
-      if (goToMissing) {
-        jumpToFirstUnanswered();
-        return;
-      }
-    } else {
-      ensureTimestampIfComplete();
+      openConfirmDialog({
+        eyebrow: 'Passo 1 incompleto',
+        title: 'Ainda há questões em branco',
+        message: `Ainda faltam ${missing} de ${TOTAL_QUESTIONS} ${missing === 1 ? 'afirmação' : 'afirmações'} para completar o Passo 1. Deseja ir diretamente à próxima questão em branco ou visualizar a Tabela de Dons parcial assim mesmo?`,
+        confirmLabel: 'Ir para próxima em branco',
+        cancelLabel: 'Ver Tabela de Dons parcial',
+        variant: 'primary',
+        onConfirm: jumpToFirstUnanswered,
+        onCancel: () => switchView('step2')
+      });
+      return;
     }
+    ensureTimestampIfComplete();
     switchView('step2');
   });
 
@@ -1113,9 +1212,31 @@ function bindEvents() {
     renderChartModal();
     if (state.activeView === 'step2') renderStep2();
   });
+  els.btnCloseConfirmModal.addEventListener('click', closeConfirmDialog);
+  els.confirmModal.addEventListener('click', (e) => {
+    if (e.target === els.confirmModal) {
+      closeConfirmDialog();
+    }
+  });
+  els.btnConfirmModalCancel.addEventListener('click', () => {
+    const cancelCb = activeConfirmDialog ? activeConfirmDialog.onCancel : null;
+    closeConfirmDialog();
+    if (typeof cancelCb === 'function') {
+      cancelCb();
+    }
+  });
+  els.btnConfirmModalOk.addEventListener('click', () => {
+    const confirmCb = activeConfirmDialog ? activeConfirmDialog.onConfirm : null;
+    closeConfirmDialog();
+    if (typeof confirmCb === 'function') {
+      confirmCb();
+    }
+  });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
-    if (!els.glossaryModal.hidden) {
+    if (!els.confirmModal.hidden) {
+      closeConfirmDialog();
+    } else if (!els.glossaryModal.hidden) {
       closeGlossary();
     } else if (!els.chartModal.hidden) {
       closeChartModal();

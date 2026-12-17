@@ -492,6 +492,15 @@ body {
   color: var(--text-main);
 }
 
+.btn--danger {
+  background-color: var(--danger);
+  color: #ffffff;
+}
+
+.btn--danger:hover:not(:disabled) {
+  background-color: #991b1b;
+}
+
 .btn.is-unavailable {
   background-color: #9ca3af;
   border-color: #9ca3af;
@@ -1269,6 +1278,10 @@ body {
   z-index: 120;
 }
 
+#confirm-modal {
+  z-index: 140;
+}
+
 .modal-backdrop--center {
   align-items: center;
   justify-content: center;
@@ -1289,6 +1302,27 @@ body {
 
 .modal-dialog--wide {
   max-width: 1040px;
+}
+
+.modal-dialog--sm {
+  max-width: 480px;
+}
+
+.confirm-modal__message {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--text-main);
+}
+
+.modal-dialog__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  padding: 0.95rem 1.4rem;
+  background-color: var(--bg-subtle);
+  border-top: 1px solid var(--border);
 }
 
 .modal-dialog__toolbar {

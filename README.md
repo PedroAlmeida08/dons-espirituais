@@ -15,7 +15,7 @@ Página web em português para autoavaliação e discernimento ministerial, livr
    - `3` = Muito (Com frequência)
 
    Clicar novamente na opção selecionada desmarca a resposta. Há barra de progresso, filtro para mostrar só as perguntas em branco e botão **Apagar respostas** acessível em todos os blocos.
-2. **Passo 2: Gráfico.** A plataforma soma automaticamente as respostas entre os 27 dons avaliados (linhas `A` a `AA`, de 0 a 15 pontos cada). A tabela pode ser vista na ordem original ou em ranking por pontuação.
+2. **Passo 2: Tabela de Dons.** A plataforma soma automaticamente as respostas entre os 27 dons avaliados (linhas `A` a `AA`, de 0 a 15 pontos cada). A tabela pode ser vista na ordem original ou em ranking por pontuação.
 3. **Passo 3: Análise de Dons e Ministérios.**
    - **Tópico 1 (automático):** Dons Dominantes (3 maiores pontuações) e Dons Secundários (3 seguintes). Em caso de empate na pontuação de corte, todos os dons empatados são incluídos.
    - **Tópicos 2 a 6 (preenchimento pessoal):** ministérios/setores atuais, alinhamento entre ministérios e dons, situação atual, papéis possíveis no Corpo de Cristo e confirmação de outras pessoas.
@@ -56,7 +56,7 @@ favicon.svg          Ícone da página
 css/styles.css       Estilos e layout responsivo
 js/data-gifts.js     Escala, 27 dons avaliados e dicionário (28 dons)
 js/data-questions.js As 135 afirmações e os enunciados do Passo 3
-js/scoring.js        Cálculo do gráfico, dominantes/secundários e datas
+js/scoring.js        Cálculo da Tabela de Dons, dominantes/secundários e datas
 js/pdf-export.js     Geração do relatório em PDF
 js/app.js            Interface e estado em memória
 ```
