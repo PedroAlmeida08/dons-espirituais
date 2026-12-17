@@ -2,14 +2,19 @@
  * Controlador principal da aplicação (100% em memória RAM, zero persistência).
  */
 
-import { SCALE_OPTIONS, ALL_GLOSSARY_GIFTS } from './data-gifts.js';
-import { QUESTIONS, STEP3_PROMPTS } from './data-questions.js';
-import {
-  calculateGiftScores,
-  classifyDominantAndSubordinate,
-  formatDateTimePtBR
-} from './scoring.js';
-import { exportResultsToPdf } from './pdf-export.js';
+(function (App) {
+  'use strict';
+
+  const {
+    SCALE_OPTIONS,
+    ALL_GLOSSARY_GIFTS,
+    QUESTIONS,
+    STEP3_PROMPTS,
+    calculateGiftScores,
+    classifyDominantAndSubordinate,
+    formatDateTimePtBR,
+    exportResultsToPdf
+  } = App;
 
 const BLOCK_SIZE = 27;
 const TOTAL_QUESTIONS = QUESTIONS.length; // 135
@@ -570,16 +575,23 @@ function renderGlossary(searchTerm = '', focusGiftId = null) {
 }
 
 function openGlossary(focusGiftId = null) {
+  const targetId = typeof focusGiftId === 'string' ? focusGiftId : null;
   els.glossarySearch.value = '';
-  renderGlossary('', focusGiftId);
+  renderGlossary('', targetId);
   els.glossaryModal.hidden = false;
+  els.glossaryModal.removeAttribute('hidden');
   els.glossaryModal.setAttribute('aria-hidden', 'false');
-  els.glossarySearch.focus();
+  document.body.style.overflow = 'hidden';
+  requestAnimationFrame(() => {
+    els.glossarySearch.focus({ preventScroll: true });
+  });
 }
 
 function closeGlossary() {
   els.glossaryModal.hidden = true;
+  els.glossaryModal.setAttribute('hidden', '');
   els.glossaryModal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
 }
 
 /* ==================== EXPORTAÇÃO PDF E REINÍCIO ==================== */
@@ -857,7 +869,8 @@ function bindEvents() {
   });
 }
 
-/* ==================== INICIALIZAÇÃO ==================== */
-initStep3StaticPrompts();
-updateProgressIndicators();
-bindEvents();
+  /* ==================== INICIALIZAÇÃO ==================== */
+  initStep3StaticPrompts();
+  updateProgressIndicators();
+  bindEvents();
+})(window.GiftsApp = window.GiftsApp || {});

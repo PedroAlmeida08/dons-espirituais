@@ -4,7 +4,10 @@
  * inspirada na metodologia de C. Peter Wagner.
  */
 
-export const QUESTIONS = [
+(function (App) {
+  'use strict';
+
+  const QUESTIONS = [
   // Ciclo 1 (1 a 27 — Linhas A a AA)
   {
     id: 1,
@@ -694,7 +697,7 @@ export const QUESTIONS = [
 /**
  * Roteiro do Passo 3: Análise de Dons e Ministérios (Tópicos 1 a 6)
  */
-export const STEP3_PROMPTS = {
+  const STEP3_PROMPTS = {
   topic1: {
     number: 1,
     title: 'Conjunto Preliminar de Dons (Preenchimento Automático)',
@@ -742,7 +745,11 @@ export const STEP3_PROMPTS = {
     title: 'Confirmação Comunitária no Corpo de Cristo',
     prompt:
       'Converse sobre suas descobertas com outros cristãos maduros que conhecem você bem (família, líderes, pastores e amigos próximos) para avaliar suas conclusões. Registre os comentários deles abaixo (ou deixe em branco para anotar à mão no PDF impresso após conversar com eles).',
-    placeholder:
-      'Anote aqui percepções, confirmações e conselhos recebidos de irmãos que caminham com você...'
-  }
-};
+      placeholder:
+        'Anote aqui percepções, confirmações e conselhos recebidos de irmãos que caminham com você...'
+    }
+  };
+
+  App.QUESTIONS = QUESTIONS;
+  App.STEP3_PROMPTS = STEP3_PROMPTS;
+})(window.GiftsApp = window.GiftsApp || {});

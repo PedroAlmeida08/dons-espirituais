@@ -4,7 +4,10 @@
  * com redação original em português inspirada na metodologia de C. Peter Wagner.
  */
 
-export const SCALE_OPTIONS = [
+(function (App) {
+  'use strict';
+
+  const SCALE_OPTIONS = [
   {
     value: 3,
     shortLabel: 'Muito',
@@ -34,7 +37,7 @@ export const SCALE_OPTIONS = [
 /**
  * 27 dons testados nas 135 afirmações (cada linha i de 1 a 27 soma [i, i+27, i+54, i+81, i+108])
  */
-export const TESTED_GIFTS = [
+  const TESTED_GIFTS = [
   {
     id: 'profecia',
     row: 'A',
@@ -345,7 +348,7 @@ export const TESTED_GIFTS = [
 /**
  * 28º dom catalogado no Glossário (não pontuado nas 135 questões)
  */
-export const UNTESTED_GLOSSARY_GIFTS = [
+  const UNTESTED_GLOSSARY_GIFTS = [
   {
     id: 'martirio',
     row: null,
@@ -363,6 +366,12 @@ export const UNTESTED_GLOSSARY_GIFTS = [
 /**
  * Glossário completo dos 28 dons em ordem alfabética (em português) para consulta
  */
-export const ALL_GLOSSARY_GIFTS = [...TESTED_GIFTS, ...UNTESTED_GLOSSARY_GIFTS].sort((a, b) =>
-  a.name.localeCompare(b.name, 'pt-BR')
-);
+  const ALL_GLOSSARY_GIFTS = [...TESTED_GIFTS, ...UNTESTED_GLOSSARY_GIFTS].sort((a, b) =>
+    a.name.localeCompare(b.name, 'pt-BR')
+  );
+
+  App.SCALE_OPTIONS = SCALE_OPTIONS;
+  App.TESTED_GIFTS = TESTED_GIFTS;
+  App.UNTESTED_GLOSSARY_GIFTS = UNTESTED_GLOSSARY_GIFTS;
+  App.ALL_GLOSSARY_GIFTS = ALL_GLOSSARY_GIFTS;
+})(window.GiftsApp = window.GiftsApp || {});

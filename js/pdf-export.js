@@ -3,8 +3,10 @@
  * com registro explícito de data e horário, Gráfico Modificado (A-AA) e Passo 3 completo.
  */
 
-import { STEP3_PROMPTS } from './data-questions.js';
-import { formatDateTimePtBR } from './scoring.js';
+(function (App) {
+  'use strict';
+
+  const { STEP3_PROMPTS, formatDateTimePtBR } = App;
 
 /**
  * Normaliza caracteres especiais fora do conjunto Latin-1 (WinAnsi) para garantir
@@ -27,7 +29,7 @@ function pdfSafe(input) {
 /**
  * Gera e inicia o download do PDF completo no navegador do usuário.
  */
-export function exportResultsToPdf({
+  function exportResultsToPdf({
   participantName,
   timestamp,
   answeredCount,
@@ -440,6 +442,9 @@ export function exportResultsToPdf({
     });
   }
 
-  const filename = `resultado-dons-espirituais-${dt.fileSlug}.pdf`;
-  doc.save(filename);
-}
+    const filename = `resultado-dons-espirituais-${dt.fileSlug}.pdf`;
+    doc.save(filename);
+  }
+
+  App.exportResultsToPdf = exportResultsToPdf;
+})(window.GiftsApp = window.GiftsApp || {});

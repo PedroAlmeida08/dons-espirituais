@@ -3,13 +3,16 @@
  * dos Dons Dominantes e Secundários (Passo 3 — Tópico 1).
  */
 
-import { TESTED_GIFTS } from './data-gifts.js';
+(function (App) {
+  'use strict';
 
-/**
- * Calcula a pontuação de cada uma das 27 linhas (A a AA).
- * @param {Record<number, number>} answers Mapa { [questionId]: 0 | 1 | 2 | 3 }
- */
-export function calculateGiftScores(answers) {
+  const { TESTED_GIFTS } = App;
+
+  /**
+   * Calcula a pontuação de cada uma das 27 linhas (A a AA).
+   * @param {Record<number, number>} answers Mapa { [questionId]: 0 | 1 | 2 | 3 }
+   */
+  function calculateGiftScores(answers) {
   return TESTED_GIFTS.map((gift) => {
     const items = gift.questions.map((qId) => {
       const val = Object.prototype.hasOwnProperty.call(answers, qId) ? answers[qId] : null;
@@ -78,7 +81,7 @@ function pickGroupWithTies(sortedList, targetCount = 3) {
  * Classifica automaticamente os Dons Dominantes (3 maiores + empates)
  * e Dons Secundários (3 seguintes + empates) para o Tópico 1 do Passo 3.
  */
-export function classifyDominantAndSubordinate(giftScores) {
+  function classifyDominantAndSubordinate(giftScores) {
   const sorted = [...giftScores].sort((a, b) => {
     if (b.total !== a.total) return b.total - a.total;
     return a.index - b.index;
@@ -123,22 +126,27 @@ export function classifyDominantAndSubordinate(giftScores) {
  * Formata data e hora em pt-BR para exibição e registro no PDF.
  * @param {Date} date
  */
-export function formatDateTimePtBR(date) {
-  if (!(date instanceof Date) || Number.isNaN(date.getTime())) {
-    return '';
-  }
-  const pad = (n) => String(n).padStart(2, '0');
-  const day = pad(date.getDate());
-  const month = pad(date.getMonth() + 1);
-  const year = date.getFullYear();
-  const hours = pad(date.getHours());
-  const minutes = pad(date.getMinutes());
-  const seconds = pad(date.getSeconds());
+  function formatDateTimePtBR(date) {
+    if (!(date instanceof Date) || Number.isNaN(date.getTime())) {
+      return '';
+    }
+    const pad = (n) => String(n).padStart(2, '0');
+    const day = pad(date.getDate());
+    const month = pad(date.getMonth() + 1);
+    const year = date.getFullYear();
+    const hours = pad(date.getHours());
+    const minutes = pad(date.getMinutes());
+    const seconds = pad(date.getSeconds());
 
-  return {
-    human: `${day}/${month}/${year} às ${hours}:${minutes}:${seconds}`,
-    dateOnly: `${day}/${month}/${year}`,
-    timeOnly: `${hours}:${minutes}:${seconds}`,
-    fileSlug: `${year}-${month}-${day}_${hours}h${minutes}`
-  };
-}
+    return {
+      human: `${day}/${month}/${year} às ${hours}:${minutes}:${seconds}`,
+      dateOnly: `${day}/${month}/${year}`,
+      timeOnly: `${hours}:${minutes}:${seconds}`,
+      fileSlug: `${year}-${month}-${day}_${hours}h${minutes}`
+    };
+  }
+
+  App.calculateGiftScores = calculateGiftScores;
+  App.classifyDominantAndSubordinate = classifyDominantAndSubordinate;
+  App.formatDateTimePtBR = formatDateTimePtBR;
+})(window.GiftsApp = window.GiftsApp || {});
