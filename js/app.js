@@ -75,7 +75,6 @@ const els = {
   step2IncompleteBanner: document.getElementById('step2-incomplete-banner'),
   step2IncompleteText: document.getElementById('step2-incomplete-text'),
   btnReturnUnansweredStep2: document.getElementById('btn-return-unanswered-from-step2'),
-  step2TimestampValue: document.getElementById('step2-timestamp-value'),
   btnSortRow: document.getElementById('btn-sort-row'),
   btnSortScore: document.getElementById('btn-sort-score'),
   btnGoStep3: document.getElementById('btn-go-step3'),
@@ -547,12 +546,6 @@ function buildWagnerChartRowsHtml(sortMode) {
 function renderStep2() {
   ensureTimestampIfComplete();
   renderIncompleteBanner(els.step2IncompleteBanner, els.step2IncompleteText);
-
-  if (state.completedAt) {
-    els.step2TimestampValue.textContent = formatDateTimePtBR(state.completedAt).human;
-  } else {
-    els.step2TimestampValue.textContent = `Parcial (${getAnsweredCount()}/135 respondidas)`;
-  }
 
   els.btnSortRow.classList.toggle('is-active', state.chartSort === 'row');
   els.btnSortScore.classList.toggle('is-active', state.chartSort === 'score');
