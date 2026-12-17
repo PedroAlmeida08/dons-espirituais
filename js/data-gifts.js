@@ -359,7 +359,7 @@
     definition:
       'Capacitação concedida por Deus a certos membros do Corpo de Cristo para suportar perseguição severa e sofrimento por amor à fé — inclusive até a morte — mantendo uma atitude serena, alegre e vitoriosa que glorifica o nome de Deus.',
     note:
-      'Este dom integra a lista de 28 dons do glossário, mas foi deliberadamente omitido das 135 afirmações do questionário porque não há como avaliá-lo com precisão por meio de experiências prévias em um teste de autoavaliação.'
+      'Este dom integra a lista de 28 dons do dicionário, mas foi deliberadamente omitido das 135 afirmações do questionário porque não há como avaliá-lo com precisão por meio de experiências prévias em um teste de autoavaliação.'
   }
 ];
 

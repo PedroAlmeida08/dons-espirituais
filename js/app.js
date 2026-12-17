@@ -544,13 +544,11 @@ function renderGlossary(searchTerm = '', focusGiftId = null) {
 
   els.glossaryList.innerHTML = filtered
     .map((gift) => {
-      const badgeText = gift.row ? `Linha ${gift.row}` : 'Não testado no Passo 1';
       const isFocused = gift.id === focusGiftId;
       return `
         <article class="glossary-item ${isFocused ? 'is-focused' : ''}" id="glossary-gift-${escapeHtml(gift.id)}">
           <div class="glossary-item__head">
             <h3 class="glossary-item__name">${escapeHtml(gift.name)}</h3>
-            <span class="glossary-item__badge">${escapeHtml(badgeText)}</span>
           </div>
           <div class="glossary-item__refs">Referências: ${escapeHtml(gift.references)}</div>
           <p class="glossary-item__def">${escapeHtml(gift.definition)}</p>
