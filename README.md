@@ -19,7 +19,7 @@ Página web em português para autoavaliação e discernimento ministerial, livr
 3. **Passo 3: Análise de Dons e Ministérios.**
    - **Tópico 1 (automático):** Dons Dominantes (3 maiores pontuações) e Dons Secundários (3 seguintes). Em caso de empate na pontuação de corte, todos os dons empatados são incluídos.
    - **Tópicos 2 a 6 (preenchimento pessoal):** ministérios atuais, alinhamento entre ministérios e dons, condição vocacional, papéis possíveis no Corpo de Cristo e confirmação de outras pessoas.
-4. **PDF:** ao final, é possível baixar um relatório em PDF com **data e horário** da realização, o gráfico completo, os dons dominantes e secundários e as respostas do Passo 3.
+4. **PDF:** ao final, é possível baixar um relatório em PDF com **data e horário** da realização, os dons dominantes e secundários (com suas definições) e as respostas do Passo 3. A tabela completa das 27 linhas pode ser conferida na plataforma durante o uso, sem ser impressa no PDF.
 
 O **Dicionário de Dons Espirituais** pode ser consultado a qualquer momento. Ele traz os 28 dons com definição e referências bíblicas. O dom de *Martírio* consta no dicionário, mas não é avaliado nas 135 questões.
 

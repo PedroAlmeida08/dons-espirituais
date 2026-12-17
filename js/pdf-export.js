@@ -1,6 +1,6 @@
 /**
  * Gerador client-side de relatório em PDF (usando jsPDF + AutoTable locais)
- * com registro explícito de data e horário, Gráfico Modificado (A-AA) e Passo 3 completo.
+ * com registro explícito de data e horário e Passo 3 completo (Tópicos 1 a 6).
  */
 
 (function (App) {
@@ -61,7 +61,6 @@ function pdfSafe(input) {
   const COLOR_PRIMARY = [30, 58, 95];
   const COLOR_ACCENT = [180, 83, 9];
   const COLOR_SUBTLE_BG = [245, 243, 238];
-  const COLOR_WARNING_BG = [255, 251, 235];
   const COLOR_TEXT = [29, 37, 48];
   const COLOR_MUTED = [100, 112, 128];
 
@@ -216,127 +215,7 @@ function pdfSafe(input) {
   renderClusterTable('Dons Dominantes (Maiores Notas)', COLOR_ACCENT, classification.dominant);
   renderClusterTable('Dons Secundários (Notas Seguintes)', COLOR_PRIMARY, classification.subordinate);
 
-  /* ==================== PASSO 2: GRÁFICO MODIFICADO COMPLETO (A a AA) ==================== */
-  // Inicia em nova página se restar pouco espaço para a grade de 27 linhas
-  if (cursorY > pageHeight - 95) {
-    doc.addPage();
-    cursorY = 16;
-  } else {
-    cursorY += 2;
-  }
-
-  drawSectionHeading(
-    'Passo 2 - Grade Completa de Pontuação',
-    'Gráfico Modificado de Wagner (Linhas A até AA - 135 Afirmações)'
-  );
-
-  const chartBody = giftScores.map((gift) => {
-    const isDom = classification.dominantIds.has(gift.id) && gift.total > 0;
-    const isSub = classification.subordinateIds.has(gift.id) && gift.total > 0;
-    const tierText = isDom ? 'Dominante' : isSub ? 'Secundário' : '-';
-
-    const stmtCols = gift.items.map((item) => {
-      const valStr = item.score !== null ? String(item.score) : '-';
-      return `${item.questionId}: ${valStr}`;
-    });
-
-    return [
-      gift.row,
-      stmtCols[0],
-      stmtCols[1],
-      stmtCols[2],
-      stmtCols[3],
-      stmtCols[4],
-      `${gift.total}/15`,
-      '', // Barra gráfica desenhada via didDrawCell
-      pdfSafe(gift.name),
-      pdfSafe(tierText)
-    ];
-  });
-
-  doc.autoTable({
-    startY: cursorY,
-    margin: { left: marginX, right: marginX },
-    head: [
-      [
-        'Lin.',
-        'Q1',
-        'Q2',
-        'Q3',
-        'Q4',
-        'Q5',
-        'Total',
-        pdfSafe('Gráfico'),
-        pdfSafe('Dom Espiritual'),
-        pdfSafe('Destaque')
-      ]
-    ],
-    body: chartBody,
-    theme: 'grid',
-    styles: {
-      font: 'helvetica',
-      fontSize: 7.7,
-      cellPadding: 1.55,
-      textColor: COLOR_TEXT,
-      lineColor: [222, 217, 207],
-      lineWidth: 0.2,
-      valign: 'middle'
-    },
-    headStyles: {
-      fillColor: COLOR_PRIMARY,
-      textColor: [255, 255, 255],
-      fontStyle: 'bold',
-      fontSize: 7.8,
-      halign: 'center'
-    },
-    columnStyles: {
-      0: { cellWidth: 10, halign: 'center', fontStyle: 'bold' },
-      1: { cellWidth: 14.5, halign: 'center' },
-      2: { cellWidth: 14.5, halign: 'center' },
-      3: { cellWidth: 14.5, halign: 'center' },
-      4: { cellWidth: 14.5, halign: 'center' },
-      5: { cellWidth: 14.5, halign: 'center' },
-      6: { cellWidth: 14, halign: 'center', fontStyle: 'bold' },
-      7: { cellWidth: 26 },
-      8: { cellWidth: 38.5, fontStyle: 'bold', halign: 'left' },
-      9: { cellWidth: 21, halign: 'center', fontSize: 7.3 }
-    },
-    didParseCell(data) {
-      if (data.section === 'body') {
-        const gift = giftScores[data.row.index];
-        if (gift && classification.dominantIds.has(gift.id) && gift.total > 0) {
-          data.cell.styles.fillColor = COLOR_WARNING_BG;
-        }
-      }
-    },
-    didDrawCell(data) {
-      if (data.section === 'body' && data.column.index === 7) {
-        const gift = giftScores[data.row.index];
-        if (!gift) return;
-        const padX = 2;
-        const barMaxW = data.cell.width - padX * 2;
-        const barH = 3.2;
-        const barX = data.cell.x + padX;
-        const barY = data.cell.y + (data.cell.height - barH) / 2;
-
-        doc.setFillColor(232, 228, 220);
-        doc.roundedRect(barX, barY, barMaxW, barH, 1, 1, 'F');
-
-        if (gift.total > 0) {
-          const fillW = Math.max(1.5, (gift.total / 15) * barMaxW);
-          const isDom = classification.dominantIds.has(gift.id);
-          if (isDom) {
-            doc.setFillColor(...COLOR_ACCENT);
-          } else {
-            doc.setFillColor(...COLOR_PRIMARY);
-          }
-          doc.roundedRect(barX, barY, fillW, barH, 1, 1, 'F');
-        }
-      }
-    }
-  });
-
-  cursorY = doc.lastAutoTable.finalY + 8;
+  cursorY += 3;
 
   /* ==================== PASSO 3 (TÓPICOS 2 A 6): ANÁLISE REFLEXIVA ==================== */
   drawSectionHeading(

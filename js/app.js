@@ -53,6 +53,7 @@ const els = {
   navProgressPill: document.getElementById('nav-progress-pill'),
   participantNameIntro: document.getElementById('participant-name'),
   participantNameStep3: document.getElementById('participant-name-step3'),
+  participantNameStep3Display: document.getElementById('participant-name-step3-display'),
   btnStartQuestionnaire: document.getElementById('btn-start-questionnaire'),
 
   // Passo 1
@@ -97,18 +98,24 @@ const els = {
   inputTopic5: document.getElementById('step3-topic5'),
   inputTopic6: document.getElementById('step3-topic6'),
   exportTimestampPreview: document.getElementById('export-timestamp-preview'),
-  btnDownloadPdfTop: document.getElementById('btn-download-pdf-top'),
   btnDownloadPdfBottom: document.getElementById('btn-download-pdf-bottom'),
-  btnPrintReport: document.getElementById('btn-print-report'),
+  pdfValidationFeedback: document.getElementById('pdf-validation-feedback'),
+  pdfValidationText: document.getElementById('pdf-validation-text'),
   btnResetAll: document.getElementById('btn-reset-all'),
 
-  // Glossário
+  // Glossário e Tabela em Modal
   glossaryModal: document.getElementById('glossary-modal'),
   btnOpenGlossary: document.getElementById('btn-open-glossary'),
   btnIntroGlossary: document.getElementById('btn-intro-glossary'),
   btnCloseGlossary: document.getElementById('btn-close-glossary'),
   glossarySearch: document.getElementById('glossary-search'),
-  glossaryList: document.getElementById('glossary-list')
+  glossaryList: document.getElementById('glossary-list'),
+  chartModal: document.getElementById('chart-modal'),
+  btnCloseChartModal: document.getElementById('btn-close-chart-modal'),
+  chartModalStatus: document.getElementById('chart-modal-status'),
+  btnModalSortRow: document.getElementById('btn-modal-sort-row'),
+  btnModalSortScore: document.getElementById('btn-modal-sort-score'),
+  chartModalTbody: document.getElementById('chart-modal-tbody')
 };
 
 /* ==================== UTILITÁRIOS DE ESTADO ==================== */
@@ -370,49 +377,38 @@ function renderIncompleteBanner(bannerEl, textEl) {
   }
 }
 
-function renderStep2() {
-  ensureTimestampIfComplete();
-  renderIncompleteBanner(els.step2IncompleteBanner, els.step2IncompleteText);
-
-  if (state.completedAt) {
-    els.step2TimestampValue.textContent = formatDateTimePtBR(state.completedAt).human;
-  } else {
-    els.step2TimestampValue.textContent = `Parcial (${getAnsweredCount()}/135 respondidas)`;
-  }
-
-  els.btnSortRow.classList.toggle('is-active', state.chartSort === 'row');
-  els.btnSortScore.classList.toggle('is-active', state.chartSort === 'score');
-
+function buildWagnerChartRowsHtml(sortMode) {
   const rawScores = calculateGiftScores(state.answers);
   const classification = classifyDominantAndSubordinate(rawScores);
 
-  const rowsToRender = state.chartSort === 'score' ? classification.sorted : rawScores;
+  const rowsToRender = sortMode === 'score' ? classification.sorted : rawScores;
 
-  const rowsHtml = rowsToRender.map((gift) => {
-    const isDom = classification.dominantIds.has(gift.id) && gift.total > 0;
-    const isSub = classification.subordinateIds.has(gift.id) && gift.total > 0;
+  return rowsToRender
+    .map((gift) => {
+      const isDom = classification.dominantIds.has(gift.id) && gift.total > 0;
+      const isSub = classification.subordinateIds.has(gift.id) && gift.total > 0;
 
-    const stmtCells = gift.items
-      .map((item) => {
-        const hasScore = item.score !== null;
-        const displayScore = hasScore ? item.score : '—';
-        return `
+      const stmtCells = gift.items
+        .map((item) => {
+          const hasScore = item.score !== null;
+          const displayScore = hasScore ? item.score : '—';
+          return `
           <td class="stmt-cell" title="Questão #${item.questionId}">
             <span class="stmt-cell__q">${item.questionId}:</span>
             <span class="stmt-cell__val ${hasScore ? '' : 'is-missing'}">${displayScore}</span>
           </td>
         `;
-      })
-      .join('');
+        })
+        .join('');
 
-    let tierBadge = '';
-    if (isDom) {
-      tierBadge = '<span class="tier-tag tier-tag--dominant">Dominante</span>';
-    } else if (isSub) {
-      tierBadge = '<span class="tier-tag tier-tag--subordinate">Secundário</span>';
-    }
+      let tierBadge = '';
+      if (isDom) {
+        tierBadge = '<span class="tier-tag tier-tag--dominant">Dominante</span>';
+      } else if (isSub) {
+        tierBadge = '<span class="tier-tag tier-tag--subordinate">Secundário</span>';
+      }
 
-    return `
+      return `
       <tr class="${isDom ? 'row-dominant' : ''}">
         <td class="col-row"><span class="row-code-badge">${escapeHtml(gift.row)}</span></td>
         ${stmtCells}
@@ -432,9 +428,24 @@ function renderStep2() {
         </td>
       </tr>
     `;
-  });
+    })
+    .join('');
+}
 
-  els.wagnerChartTbody.innerHTML = rowsHtml.join('');
+function renderStep2() {
+  ensureTimestampIfComplete();
+  renderIncompleteBanner(els.step2IncompleteBanner, els.step2IncompleteText);
+
+  if (state.completedAt) {
+    els.step2TimestampValue.textContent = formatDateTimePtBR(state.completedAt).human;
+  } else {
+    els.step2TimestampValue.textContent = `Parcial (${getAnsweredCount()}/135 respondidas)`;
+  }
+
+  els.btnSortRow.classList.toggle('is-active', state.chartSort === 'row');
+  els.btnSortScore.classList.toggle('is-active', state.chartSort === 'score');
+
+  els.wagnerChartTbody.innerHTML = buildWagnerChartRowsHtml(state.chartSort);
 }
 
 /* ==================== PASSO 3: ANÁLISE E EXPORTAÇÃO ==================== */
@@ -464,7 +475,11 @@ function renderClusterList(containerEl, list, emptyMessage) {
 }
 
 function initStep3StaticPrompts() {
-  els.topic1Description.textContent = STEP3_PROMPTS.topic1.description;
+  const escapedDesc = escapeHtml(STEP3_PROMPTS.topic1.description);
+  els.topic1Description.innerHTML = escapedDesc.replace(
+    'tabela de dons',
+    '<button type="button" class="inline-link-btn" id="btn-open-chart-modal" data-open-chart-modal>tabela de dons</button>'
+  );
   els.labelTopic2.textContent = `2. ${STEP3_PROMPTS.topic2.prompt}`;
   els.inputTopic2.placeholder = STEP3_PROMPTS.topic2.placeholder;
 
@@ -497,11 +512,49 @@ function initStep3StaticPrompts() {
   els.inputTopic6.placeholder = STEP3_PROMPTS.topic6.placeholder;
 }
 
+function getMissingStep3Topics() {
+  const missing = [];
+  if (!state.step3.topic2.trim()) missing.push(2);
+  if (!state.step3.topic3.trim()) missing.push(3);
+  if (!state.step3.topic4Status) missing.push(4);
+  if (!state.step3.topic5.trim()) missing.push(5);
+  if (!state.step3.topic6.trim()) missing.push(6);
+  return missing;
+}
+
+function updatePdfButtonAvailability() {
+  const missingObjective = TOTAL_QUESTIONS - getAnsweredCount();
+  const missingDiscursive = getMissingStep3Topics();
+  const ready = missingObjective === 0 && missingDiscursive.length === 0;
+
+  els.btnDownloadPdfBottom.classList.toggle('is-unavailable', !ready);
+  els.btnDownloadPdfBottom.setAttribute('aria-disabled', ready ? 'false' : 'true');
+
+  if (ready) {
+    els.pdfValidationFeedback.hidden = true;
+    els.pdfValidationFeedback.setAttribute('hidden', '');
+  }
+}
+
 function renderStep3() {
   ensureTimestampIfComplete();
   renderIncompleteBanner(els.step3IncompleteBanner, els.step3IncompleteText);
 
-  els.participantNameStep3.value = state.participantName;
+  const trimmedName = state.participantName.trim();
+  if (trimmedName) {
+    els.participantNameStep3.hidden = true;
+    els.participantNameStep3.setAttribute('hidden', '');
+    els.participantNameStep3Display.hidden = false;
+    els.participantNameStep3Display.removeAttribute('hidden');
+    els.participantNameStep3Display.textContent = trimmedName;
+  } else {
+    els.participantNameStep3.hidden = false;
+    els.participantNameStep3.removeAttribute('hidden');
+    els.participantNameStep3.value = '';
+    els.participantNameStep3Display.hidden = true;
+    els.participantNameStep3Display.setAttribute('hidden', '');
+    els.participantNameStep3Display.textContent = '';
+  }
 
   if (state.completedAt) {
     els.exportTimestampPreview.textContent = formatDateTimePtBR(state.completedAt).human;
@@ -523,6 +576,8 @@ function renderStep3() {
     classification.subordinate,
     'Os dons secundários aparecerão automaticamente após o preenchimento das afirmações.'
   );
+
+  updatePdfButtonAvailability();
 }
 
 /* ==================== GLOSSÁRIO DOS 28 DONS ==================== */
@@ -572,6 +627,41 @@ function renderGlossary(searchTerm = '', focusGiftId = null) {
   }
 }
 
+function syncBodyScrollLock() {
+  const anyModalOpen = !els.glossaryModal.hidden || !els.chartModal.hidden;
+  document.body.style.overflow = anyModalOpen ? 'hidden' : '';
+}
+
+function renderChartModal() {
+  const answered = getAnsweredCount();
+  els.chartModalStatus.textContent =
+    answered === TOTAL_QUESTIONS
+      ? `Questionário completo (${answered}/${TOTAL_QUESTIONS} afirmações)`
+      : `Preenchimento parcial (${answered}/${TOTAL_QUESTIONS} afirmações — questões em branco contam como 0)`;
+
+  els.btnModalSortRow.classList.toggle('is-active', state.chartSort === 'row');
+  els.btnModalSortScore.classList.toggle('is-active', state.chartSort === 'score');
+  els.chartModalTbody.innerHTML = buildWagnerChartRowsHtml(state.chartSort);
+}
+
+function openChartModal() {
+  renderChartModal();
+  els.chartModal.hidden = false;
+  els.chartModal.removeAttribute('hidden');
+  els.chartModal.setAttribute('aria-hidden', 'false');
+  syncBodyScrollLock();
+  requestAnimationFrame(() => {
+    els.btnCloseChartModal.focus({ preventScroll: true });
+  });
+}
+
+function closeChartModal() {
+  els.chartModal.hidden = true;
+  els.chartModal.setAttribute('hidden', '');
+  els.chartModal.setAttribute('aria-hidden', 'true');
+  syncBodyScrollLock();
+}
+
 function openGlossary(focusGiftId = null) {
   const targetId = typeof focusGiftId === 'string' ? focusGiftId : null;
   els.glossarySearch.value = '';
@@ -579,7 +669,7 @@ function openGlossary(focusGiftId = null) {
   els.glossaryModal.hidden = false;
   els.glossaryModal.removeAttribute('hidden');
   els.glossaryModal.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
+  syncBodyScrollLock();
   requestAnimationFrame(() => {
     els.glossarySearch.focus({ preventScroll: true });
   });
@@ -589,31 +679,36 @@ function closeGlossary() {
   els.glossaryModal.hidden = true;
   els.glossaryModal.setAttribute('hidden', '');
   els.glossaryModal.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
+  syncBodyScrollLock();
 }
 
 /* ==================== EXPORTAÇÃO PDF E REINÍCIO ==================== */
 function handlePdfDownload() {
   const answered = getAnsweredCount();
-  if (answered === 0) {
-    window.alert('Você ainda não respondeu nenhuma afirmação do Passo 1. Responda ao questionário antes de baixar o PDF.');
-    switchView('step1');
+  const missingObjective = TOTAL_QUESTIONS - answered;
+  const missingDiscursive = getMissingStep3Topics();
+
+  if (missingObjective > 0 || missingDiscursive.length > 0) {
+    let message = '';
+    if (missingObjective > 0 && missingDiscursive.length > 0) {
+      message = `Antes de baixar o PDF, preencha todas as questões objetivas sobre os dons no Passo 1 (faltam ${missingObjective} de ${TOTAL_QUESTIONS}) e todas as questões discursivas do Passo 3 (Tópicos pendentes: ${missingDiscursive.join(', ')}).`;
+    } else if (missingObjective > 0) {
+      message = `Antes de baixar o PDF, preencha todas as questões objetivas sobre os dons no Passo 1 (faltam ${missingObjective} de ${TOTAL_QUESTIONS}).`;
+    } else {
+      message = `Antes de baixar o PDF, preencha todas as questões discursivas do Passo 3 (Tópicos pendentes: ${missingDiscursive.join(', ')}).`;
+    }
+
+    els.pdfValidationText.textContent = message;
+    els.pdfValidationFeedback.hidden = false;
+    els.pdfValidationFeedback.removeAttribute('hidden');
     return;
   }
 
-  if (answered < TOTAL_QUESTIONS) {
-    const missing = TOTAL_QUESTIONS - answered;
-    const proceed = window.confirm(
-      `Ainda há ${missing} ${missing === 1 ? 'questão em branco' : 'questões em branco'} no Passo 1 (que serão contabilizadas como 0 ponto).\n\nDeseja baixar o PDF parcial mesmo assim? (Clique em "Cancelar" se preferir completar as questões faltantes agora).`
-    );
-    if (!proceed) {
-      jumpToFirstUnanswered();
-      return;
-    }
-  }
+  els.pdfValidationFeedback.hidden = true;
+  els.pdfValidationFeedback.setAttribute('hidden', '');
 
   const exportDate = state.completedAt || new Date();
-  if (answered === TOTAL_QUESTIONS && !state.completedAt) {
+  if (!state.completedAt) {
     state.completedAt = exportDate;
   }
 
@@ -661,6 +756,14 @@ function handleResetAll() {
 
   els.participantNameIntro.value = '';
   els.participantNameStep3.value = '';
+  els.participantNameStep3.hidden = false;
+  els.participantNameStep3.removeAttribute('hidden');
+  els.participantNameStep3Display.hidden = true;
+  els.participantNameStep3Display.setAttribute('hidden', '');
+  els.participantNameStep3Display.textContent = '';
+  els.pdfValidationFeedback.hidden = true;
+  els.pdfValidationFeedback.setAttribute('hidden', '');
+  els.pdfValidationText.textContent = '';
   els.filterUnanswered.checked = false;
   els.inputTopic2.value = '';
   els.inputTopic3.value = '';
@@ -675,6 +778,7 @@ function handleResetAll() {
   });
 
   updateProgressIndicators();
+  updatePdfButtonAvailability();
   switchView('intro');
 }
 
@@ -730,6 +834,7 @@ function bindEvents() {
 
     updateProgressIndicators();
     renderBlockTabs();
+    updatePdfButtonAvailability();
 
     if (state.onlyUnanswered) {
       renderQuestionsList();
@@ -816,19 +921,27 @@ function bindEvents() {
     switchView('step3');
   });
 
-  // Abrir definição de qualquer dom clicado no Passo 2 ou Passo 3
+  // Abrir definição de qualquer dom clicado no Passo 2, Passo 3 ou Modal da Tabela
   document.addEventListener('click', (e) => {
     const giftBtn = e.target.closest('[data-open-gift]');
-    if (!giftBtn) return;
-    openGlossary(giftBtn.dataset.openGift);
+    if (giftBtn) {
+      openGlossary(giftBtn.dataset.openGift);
+      return;
+    }
+    const chartModalBtn = e.target.closest('[data-open-chart-modal]');
+    if (chartModalBtn) {
+      openChartModal();
+    }
   });
 
   // Passo 3 — Campos editáveis (Tópicos 2 a 6)
   els.inputTopic2.addEventListener('input', (e) => {
     state.step3.topic2 = e.target.value;
+    updatePdfButtonAvailability();
   });
   els.inputTopic3.addEventListener('input', (e) => {
     state.step3.topic3 = e.target.value;
+    updatePdfButtonAvailability();
   });
   els.topic4Options.addEventListener('change', (e) => {
     if (e.target.name === 'vocational-status') {
@@ -837,6 +950,7 @@ function bindEvents() {
         const input = card.querySelector('input');
         card.classList.toggle('is-selected', Boolean(input && input.checked));
       });
+      updatePdfButtonAvailability();
     }
   });
   els.inputTopic4Notes.addEventListener('input', (e) => {
@@ -844,18 +958,18 @@ function bindEvents() {
   });
   els.inputTopic5.addEventListener('input', (e) => {
     state.step3.topic5 = e.target.value;
+    updatePdfButtonAvailability();
   });
   els.inputTopic6.addEventListener('input', (e) => {
     state.step3.topic6 = e.target.value;
+    updatePdfButtonAvailability();
   });
 
   // Exportação e ações finais
-  els.btnDownloadPdfTop.addEventListener('click', handlePdfDownload);
   els.btnDownloadPdfBottom.addEventListener('click', handlePdfDownload);
-  els.btnPrintReport.addEventListener('click', () => window.print());
   els.btnResetAll.addEventListener('click', handleResetAll);
 
-  // Glossário
+  // Glossário e Modal da Tabela de Dons
   els.btnOpenGlossary.addEventListener('click', () => openGlossary());
   els.btnIntroGlossary.addEventListener('click', () => openGlossary());
   els.btnCloseGlossary.addEventListener('click', closeGlossary);
@@ -864,9 +978,28 @@ function bindEvents() {
       closeGlossary();
     }
   });
+  els.btnCloseChartModal.addEventListener('click', closeChartModal);
+  els.chartModal.addEventListener('click', (e) => {
+    if (e.target === els.chartModal) {
+      closeChartModal();
+    }
+  });
+  els.btnModalSortRow.addEventListener('click', () => {
+    state.chartSort = 'row';
+    renderChartModal();
+    if (state.activeView === 'step2') renderStep2();
+  });
+  els.btnModalSortScore.addEventListener('click', () => {
+    state.chartSort = 'score';
+    renderChartModal();
+    if (state.activeView === 'step2') renderStep2();
+  });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !els.glossaryModal.hidden) {
+    if (e.key !== 'Escape') return;
+    if (!els.glossaryModal.hidden) {
       closeGlossary();
+    } else if (!els.chartModal.hidden) {
+      closeChartModal();
     }
   });
   els.glossarySearch.addEventListener('input', (e) => {
@@ -877,5 +1010,6 @@ function bindEvents() {
   /* ==================== INICIALIZAÇÃO ==================== */
   initStep3StaticPrompts();
   updateProgressIndicators();
+  updatePdfButtonAvailability();
   bindEvents();
 })(window.GiftsApp = window.GiftsApp || {});

@@ -9,7 +9,7 @@
     content="Ferramenta educacional interativa em português inspirada na metodologia de C. Peter Wagner (Descubra Seus Dons Espirituais), com preenchimento automático do Gráfico Modificado, Análise de Dons e Ministérios e exportação em PDF."
   />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="css/styles.css?v=3" />
+  <link rel="stylesheet" href="css/styles.css?v=5" />
 </head>
 <body>
   <!-- Cabeçalho principal -->
@@ -323,11 +323,6 @@
               Preencha os <strong>Tópicos 2 a 6</strong> abaixo para consolidar sua reflexão e baixe seu relatório completo em PDF.
             </p>
           </div>
-          <div class="header-export-cta">
-            <button type="button" class="btn btn--accent" id="btn-download-pdf-top">
-              Baixar Resultado em PDF
-            </button>
-          </div>
         </div>
       </div>
 
@@ -426,9 +421,6 @@
             class="textarea-input"
             rows="5"
           ></textarea>
-          <p class="field-help mt-xs mb-0">
-            Dica: se preferir conversar com líderes, familiares e irmãos da igreja depois, você já pode baixar o PDF agora — o documento incluirá espaço pautado para anotações futuras.
-          </p>
         </article>
       </form>
 
@@ -449,8 +441,7 @@
           <div>
             <h3 class="card__title mb-xs">Baixar Relatório Completo em PDF</h3>
             <p class="text-muted">
-              O PDF gerado registrará <strong>a data e o horário exatos</strong> da realização do teste, seu Gráfico Modificado completo (linhas A a AA),
-              as definições dos seus Dons Dominantes e Secundários e todas as suas respostas dos Tópicos 1 a 6 do Passo 3.
+              O PDF gerado registrará a data e o horário da realização do teste, seus Dons Dominantes e Secundários com suas definições e todas as suas respostas dos Tópicos 1 a 6 do Passo 3.
             </p>
             <div class="export-meta-preview">
               <div>
@@ -461,8 +452,8 @@
                   class="text-input text-input--compact"
                   maxlength="100"
                   autocomplete="off"
-                  placeholder="Opcional — digite seu nome se desejar no PDF"
                 />
+                <strong id="participant-name-step3-display" hidden></strong>
               </div>
               <div>
                 <span class="export-meta-label">Registro de Data e Horário:</span>
@@ -473,14 +464,18 @@
 
           <div class="export-final-actions">
             <button type="button" class="btn btn--accent btn--lg btn--block" id="btn-download-pdf-bottom">
-              Baixar PDF com Data e Horário
-            </button>
-            <button type="button" class="btn btn--outline btn--block" id="btn-print-report">
-              Imprimir Página / Salvar via Impressão
+              Baixar PDF
             </button>
             <button type="button" class="btn btn--ghost btn--block text-danger" id="btn-reset-all">
               Limpar Tudo e Reiniciar do Zero
             </button>
+          </div>
+        </div>
+
+        <div id="pdf-validation-feedback" class="alert-box alert-box--warning pdf-validation-box" role="alert" hidden>
+          <div class="alert-box__icon" aria-hidden="true">!</div>
+          <div class="alert-box__body">
+            <p class="mb-0" id="pdf-validation-text"></p>
           </div>
         </div>
       </article>
@@ -498,6 +493,52 @@
       </p>
     </div>
   </footer>
+
+  <!-- Modal da Tabela de Dons Preenchida -->
+  <div class="modal-backdrop modal-backdrop--center" id="chart-modal" hidden aria-hidden="true">
+    <div class="modal-dialog modal-dialog--wide" role="dialog" aria-modal="true" aria-labelledby="chart-modal-title">
+      <div class="modal-drawer__header">
+        <div>
+          <span class="section-eyebrow">Conferência de Pontuação</span>
+          <h2 id="chart-modal-title" class="modal-drawer__title">Tabela de Dons (Linhas A a AA)</h2>
+        </div>
+        <button type="button" class="btn-close" id="btn-close-chart-modal" aria-label="Fechar tabela de dons">
+          &times;
+        </button>
+      </div>
+
+      <div class="modal-dialog__toolbar">
+        <span class="modal-dialog__status" id="chart-modal-status"></span>
+        <div class="segmented-control" role="group" aria-label="Ordenação da tabela de dons">
+          <button type="button" class="segmented-control__btn is-active" id="btn-modal-sort-row">
+            Ordem Original (A &rarr; AA)
+          </button>
+          <button type="button" class="segmented-control__btn" id="btn-modal-sort-score">
+            Ranking (Maior &rarr; Menor)
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-dialog__body">
+        <div class="table-responsive">
+          <table class="wagner-table" aria-label="Tabela de Dons preenchida">
+            <thead>
+              <tr>
+                <th scope="col" class="col-row">Linha</th>
+                <th scope="col" colspan="5" class="col-statements">Afirmações e Pontos (0 a 3)</th>
+                <th scope="col" class="col-total">Total</th>
+                <th scope="col" class="col-bar">Proporção (0–15)</th>
+                <th scope="col" class="col-gift">Dom Espiritual</th>
+              </tr>
+            </thead>
+            <tbody id="chart-modal-tbody">
+              <!-- Preenchido via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal / Gaveta do Dicionário de Dons Espirituais -->
   <div class="modal-backdrop" id="glossary-modal" hidden aria-hidden="true">

@@ -492,6 +492,22 @@ body {
   color: var(--text-main);
 }
 
+.btn.is-unavailable {
+  background-color: #9ca3af;
+  border-color: #9ca3af;
+  color: #ffffff;
+  cursor: not-allowed;
+}
+
+.btn.is-unavailable:hover {
+  background-color: #8b93a0;
+}
+
+.pdf-validation-box {
+  margin-top: 1rem;
+  margin-bottom: 0;
+}
+
 /* ==================== PASSO 1: QUESTIONÁRIO ==================== */
 .quiz-sticky-bar {
   position: sticky;
@@ -1219,7 +1235,27 @@ body {
   color: #a9bcd3;
 }
 
-/* Modal / Gaveta do Glossário */
+/* Modal / Gaveta do Glossário e Modal Central da Tabela */
+.inline-link-btn {
+  appearance: none;
+  border: none;
+  background: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  color: var(--primary);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: rgba(30, 58, 95, 0.45);
+  text-underline-offset: 3px;
+}
+
+.inline-link-btn:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1227,6 +1263,55 @@ body {
   background-color: rgba(15, 23, 42, 0.55);
   display: flex;
   justify-content: flex-end;
+}
+
+#glossary-modal {
+  z-index: 120;
+}
+
+.modal-backdrop--center {
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-dialog--wide {
+  max-width: 1040px;
+}
+
+.modal-dialog__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  padding: 0.8rem 1.4rem;
+  background-color: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-dialog__status {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.modal-dialog__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.4rem 1.4rem;
 }
 
 .modal-drawer {
@@ -1392,7 +1477,8 @@ body {
   .export-final-actions,
   .modal-backdrop,
   #view-intro,
-  #view-step1 {
+  #view-step1,
+  #view-step2 {
     display: none !important;
   }
 
@@ -1401,7 +1487,6 @@ body {
     font-size: 11pt;
   }
 
-  #view-step2,
   #view-step3 {
     display: block !important;
   }

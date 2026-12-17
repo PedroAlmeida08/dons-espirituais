@@ -702,7 +702,7 @@
     number: 1,
     title: 'Conjunto Preliminar de Dons (Preenchimento Automático)',
     description:
-      'Com base na soma do Gráfico Modificado (Passo 2), abaixo estão listados automaticamente seus três dons de maior pontuação na seção "Dominantes" e os três seguintes na seção "Secundários". Em caso de empate na pontuação de corte, linhas extras são adicionadas automaticamente para contemplar todos os dons empatados, oferecendo um retrato inicial para oração e experimentação.'
+      'Com base na soma da tabela de dons criada por Peter Wagner, abaixo estão listados automaticamente seus três dons de maior pontuação na seção "Dominantes" e os três seguintes na seção "Secundários". Em caso de empate na pontuação de corte, linhas extras são adicionadas automaticamente para contemplar todos os dons empatados, oferecendo um retrato inicial para oração e experimentação.'
   },
   topic2: {
     number: 2,
@@ -744,7 +744,7 @@
     number: 6,
     title: 'Confirmação Comunitária no Corpo de Cristo',
     prompt:
-      'Converse sobre suas descobertas com outros cristãos maduros que conhecem você bem (família, líderes, pastores e amigos próximos) para avaliar suas conclusões. Registre os comentários deles abaixo (ou deixe em branco para anotar à mão no PDF impresso após conversar com eles).',
+      'Converse sobre suas descobertas com outros cristãos maduros que conhecem você bem (família, líderes, pastores e amigos próximos) para avaliar suas conclusões. Registre os comentários deles abaixo.',
       placeholder:
         'Anote aqui percepções, confirmações e conselhos recebidos de irmãos que caminham com você...'
     }
