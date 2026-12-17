@@ -8,31 +8,31 @@
   'use strict';
 
   const SCALE_OPTIONS = [
-  {
-    value: 3,
-    shortLabel: 'Muito',
-    code: '3',
-    description: 'Descreve fortemente minha vivência e prática real'
-  },
-  {
-    value: 2,
-    shortLabel: 'Moderadamente',
-    code: '2',
-    description: 'Aplica-se algumas vezes ou em boa medida à minha experiência'
-  },
-  {
-    value: 1,
-    shortLabel: 'Pouco',
-    code: '1',
-    description: 'Aplica-se raramente ou apenas de modo leve'
-  },
-  {
-    value: 0,
-    shortLabel: 'Nada',
-    code: '0',
-    description: 'Não corresponde à minha experiência até o momento'
-  }
-];
+    {
+      value: 0,
+      shortLabel: 'Nada',
+      code: '0',
+      description: 'Não corresponde à minha experiência até o momento'
+    },
+    {
+      value: 1,
+      shortLabel: 'Pouco',
+      code: '1',
+      description: 'Aplica-se raramente ou apenas de modo leve'
+    },
+    {
+      value: 2,
+      shortLabel: 'Moderadamente',
+      code: '2',
+      description: 'Aplica-se algumas vezes ou em boa medida à minha experiência'
+    },
+    {
+      value: 3,
+      shortLabel: 'Muito',
+      code: '3',
+      description: 'Aplica-se com frequência à minha vivência e prática real'
+    }
+  ];
 
 /**
  * 27 dons testados nas 135 afirmações (cada linha i de 1 a 27 soma [i, i+27, i+54, i+81, i+108])

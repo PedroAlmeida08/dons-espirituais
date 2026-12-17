@@ -112,7 +112,7 @@ function pdfSafe(input) {
     cursorY + 14.5
   );
   doc.text(
-    pdfSafe('Escala adotada: 3 = Muito | 2 = Moderadamente | 1 = Pouco | 0 = Nada'),
+    pdfSafe('Escala adotada: 0 = Nada | 1 = Pouco | 2 = Moderadamente | 3 = Muito'),
     marginX + 5,
     cursorY + 19.3
   );

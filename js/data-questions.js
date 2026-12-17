@@ -12,12 +12,12 @@
   {
     id: 1,
     row: 'A',
-    text: 'Tenho o desejo de transmitir mensagens diretas que recebo de Deus para edificar, exortar ou consolar outras pessoas.'
+    text: 'Tenho vontade de transmitir aos outros aquilo que eu recebo de Deus com o intuito de edificar, exortar ou consolar outras pessoas.'
   },
   {
     id: 2,
     row: 'B',
-    text: 'Tenho sentido alegria em cuidar espiritualmente de um mesmo grupo de pessoas ao longo do tempo, participando de perto de suas vitórias e dificuldades.'
+    text: 'Gosto de cuidar espiritualmente de um grupo de pessoas por um período de tempo (longo ou não), participando de suas lutas e conquistas.'
   },
   {
     id: 3,
@@ -47,17 +47,17 @@
   {
     id: 8,
     row: 'H',
-    text: 'Procuro administrar bem meus recursos financeiros justamente para poder contribuir com generosidade para a obra do Senhor.'
+    text: 'Procuro administrar bem meus recursos financeiros a fim de poder contribuir com generosidade para a obra do Senhor.'
   },
   {
     id: 9,
     row: 'I',
-    text: 'Já auxiliei líderes cristãos em tarefas de apoio para aliviá-los e permitir que focassem em suas responsabilidades essenciais.'
+    text: 'Já auxiliei líderes cristãos em suas tarefas para aliviá-los e permitir que focassem em outras responsabilidades.'
   },
   {
     id: 10,
     row: 'J',
-    text: 'Sinto disposição sincera para atuar junto a pessoas que enfrentam limitações físicas ou sofrimentos mentais a fim de aliviar sua dor.'
+    text: 'Tenho vontade de ajudar pessoas que enfrentam limitações físicas ou sofrimentos mentais a fim de aliviar sua dor.'
   },
   {
     id: 11,
@@ -77,7 +77,7 @@
   {
     id: 14,
     row: 'N',
-    text: 'Quando estou em um grupo, as pessoas frequentemente olham para mim em busca de visão de futuro e direção confiante.'
+    text: 'Quando estou em um grupo, as pessoas frequentemente olham para mim em busca de conselho para tomar uma decisão.'
   },
   {
     id: 15,
@@ -87,12 +87,12 @@
   {
     id: 16,
     row: 'P',
-    text: 'Quando um grupo do qual participo carece de organização, gosto de entrar em ação para estruturar o que está faltando.'
+    text: 'Quando um grupo do qual participo precisa de organização, gosto de entrar em ação e organizar o que está faltando.'
   },
   {
     id: 17,
     row: 'Q',
-    text: 'Outras pessoas conseguem apontar ocasiões concretas em que minhas orações resultaram em milagres visíveis.'
+    text: 'Outras pessoas relatam ocasiões em que minhas orações resultaram em milagres visíveis.'
   },
   {
     id: 18,
@@ -107,7 +107,7 @@
   {
     id: 20,
     row: 'T',
-    text: 'Às vezes, quando alguém fala em línguas, parece-me compreender interiormente o que Deus está comunicando por meio daquela pessoa.'
+    text: 'Às vezes, quando alguém fala em línguas, interiormente, me parece que consigo entender o que Deus está comunicando por meio daquela pessoa.'
   },
   {
     id: 21,
@@ -127,7 +127,7 @@
   {
     id: 24,
     row: 'X',
-    text: 'Já dei ordens diretamente a espíritos malignos em nome do Senhor, e eles obedeceram.'
+    text: 'Já dei ordens diretamente a espíritos malignos em nome do Senhor, e eles obedeceram. (Ex: expulsei um demônio)'
   },
   {
     id: 25,
