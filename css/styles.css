@@ -1480,6 +1480,12 @@ body {
   .export-meta-preview {
     grid-template-columns: 1fr;
   }
+
+  .quiz-sticky-bar {
+    position: static;
+    backdrop-filter: none;
+    box-shadow: var(--shadow-sm);
+  }
 }
 
 @media (max-width: 640px) {
