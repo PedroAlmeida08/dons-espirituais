@@ -708,7 +708,7 @@
     number: 2,
     title: 'Ministérios Atuais no Corpo de Cristo',
     prompt:
-      'Em quais ministérios ou frentes de serviço você está atuando hoje (de maneira formal ou informal) no Corpo de Cristo?',
+      'Em quais ministérios ou setores você está atuando hoje (de maneira formal ou informal) no Corpo de Cristo?',
     placeholder:
       'Ex.: liderança ou apoio em pequeno grupo, ensino infantil, recepção, louvor, ação social, aconselhamento informal, intercessão...'
   },
@@ -722,21 +722,31 @@
   },
   topic4: {
     number: 4,
-    title: 'Condição Vocacional',
-    prompt:
-      'Qual é a sua condição vocacional atual: atuação leiga ou ministério ordenado / clérigo(a)?',
+    title: 'Situação Ministerial Atual',
+    prompt: 'Qual é a sua situação atual?',
     options: [
-      { value: 'Leigo(a)', label: 'Leigo(a) — atuação ministerial na igreja e na sociedade/profissão' },
-      { value: 'Clérigo(a) / Ministério Ordenado', label: 'Clérigo(a) / Ministério Ordenado ou vocação pastoral em tempo integral' },
-      { value: 'Em discernimento vocacional', label: 'Em processo de discernimento ou transição vocacional' }
+      {
+        value: 'Atuação ministerial e na sociedade/profissão',
+        label: 'Atuação ministerial e na sociedade/profissão'
+      },
+      {
+        value: 'Ministério em tempo integral',
+        label: 'Ministério em tempo integral'
+      },
+      {
+        value:
+          'Em processo de discernimento ou transição entre dedicação total e exclusiva e dedicação mista (ministério e profissão)',
+        label:
+          'Em processo de discernimento ou transição entre dedicação total e exclusiva e dedicação mista (ministério e profissão)'
+      }
     ],
-    notesPlaceholder: 'Observações adicionais sobre sua vocação atual (opcional)...'
+    notesPlaceholder: 'Observações adicionais sobre sua situação atual (opcional)...'
   },
   topic5: {
     number: 5,
     title: 'Papéis e Modelos de Ministério Apropriados',
     prompt:
-      'À luz do seu conjunto de dons e da sua condição vocacional, quais modelos ou funções ministeriais parecem mais adequados para você? Para quais papéis específicos no Corpo de Cristo — incluindo seu ambiente profissional e cotidiano — Deus possivelmente o(a) capacitou?',
+      'Com base no seu conjunto de dons e da sua situação ministerial, quais funções ministeriais ou setores parecem mais adequados para você? Para quais papéis específicos no Corpo de Cristo — incluindo seu ambiente profissional e cotidiano — você acredita que Deus possa ter te capacitado?',
     placeholder:
       'Descreva frentes na igreja local, projetos missionários/sociais e formas de servir no seu ambiente de trabalho...'
   },

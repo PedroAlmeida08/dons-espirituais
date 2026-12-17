@@ -1,5 +1,5 @@
 /**
- * Controlador principal da aplicação (100% em memória RAM, zero persistência).
+ * Controlador principal da aplicação (zero servidor; rascunho salvo apenas localmente em localStorage).
  */
 
 (function (App) {
@@ -19,9 +19,10 @@
 const BLOCK_SIZE = 27;
 const TOTAL_QUESTIONS = QUESTIONS.length; // 135
 const TOTAL_BLOCKS = Math.ceil(TOTAL_QUESTIONS / BLOCK_SIZE); // 5
+const STORAGE_KEY = 'dons_espirituais_draft_v1';
 
 /**
- * Estado volátil da sessão (nunca salvo em localStorage, sessionStorage ou servidor)
+ * Estado da sessão (mantido em memória e espelhado localmente via localStorage)
  */
 const state = {
   activeView: 'intro', // 'intro' | 'step1' | 'step2' | 'step3'
@@ -61,6 +62,7 @@ const els = {
   quizProgressBar: document.getElementById('quiz-progress-bar'),
   filterUnanswered: document.getElementById('filter-unanswered'),
   btnJumpUnanswered: document.getElementById('btn-jump-unanswered'),
+  btnClearStep1Answers: document.getElementById('btn-clear-step1-answers'),
   blockTabs: document.getElementById('block-tabs'),
   questionsContainer: document.getElementById('questions-container'),
   btnPrevBlock: document.getElementById('btn-prev-block'),
@@ -190,6 +192,94 @@ function switchView(targetView, { scrollTop = true } = {}) {
   }
 }
 
+function saveStateToStorage() {
+  try {
+    const payload = {
+      participantName: state.participantName,
+      answers: state.answers,
+      currentBlock: state.currentBlock,
+      completedAt: state.completedAt instanceof Date && !Number.isNaN(state.completedAt.getTime())
+        ? state.completedAt.toISOString()
+        : null,
+      step3: { ...state.step3 }
+    };
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+  } catch {
+    // Ignora falhas caso o navegador bloqueie localStorage (ex.: modo privado restrito)
+  }
+}
+
+function clearStateStorage() {
+  try {
+    window.localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Ignora falhas de acesso ao localStorage
+  }
+}
+
+function restoreStateFromStorage() {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return;
+
+    if (typeof parsed.participantName === 'string') {
+      state.participantName = parsed.participantName;
+      els.participantNameIntro.value = parsed.participantName;
+    }
+
+    if (parsed.answers && typeof parsed.answers === 'object') {
+      const sanitizedAnswers = {};
+      for (const [k, v] of Object.entries(parsed.answers)) {
+        const qId = Number(k);
+        if (Number.isInteger(qId) && qId >= 1 && qId <= TOTAL_QUESTIONS && [0, 1, 2, 3].includes(v)) {
+          sanitizedAnswers[qId] = v;
+        }
+      }
+      state.answers = sanitizedAnswers;
+    }
+
+    if (
+      parsed.currentBlock === 'all' ||
+      (Number.isInteger(parsed.currentBlock) && parsed.currentBlock >= 0 && parsed.currentBlock < TOTAL_BLOCKS)
+    ) {
+      state.currentBlock = parsed.currentBlock;
+    }
+
+    if (typeof parsed.completedAt === 'string') {
+      const parsedDate = new Date(parsed.completedAt);
+      if (!Number.isNaN(parsedDate.getTime())) {
+        state.completedAt = parsedDate;
+      }
+    }
+
+    if (parsed.step3 && typeof parsed.step3 === 'object') {
+      if (typeof parsed.step3.topic2 === 'string') state.step3.topic2 = parsed.step3.topic2;
+      if (typeof parsed.step3.topic3 === 'string') state.step3.topic3 = parsed.step3.topic3;
+      if (typeof parsed.step3.topic4Status === 'string') state.step3.topic4Status = parsed.step3.topic4Status;
+      if (typeof parsed.step3.topic4Notes === 'string') state.step3.topic4Notes = parsed.step3.topic4Notes;
+      if (typeof parsed.step3.topic5 === 'string') state.step3.topic5 = parsed.step3.topic5;
+      if (typeof parsed.step3.topic6 === 'string') state.step3.topic6 = parsed.step3.topic6;
+    }
+
+    els.inputTopic2.value = state.step3.topic2;
+    els.inputTopic3.value = state.step3.topic3;
+    els.inputTopic4Notes.value = state.step3.topic4Notes;
+    els.inputTopic5.value = state.step3.topic5;
+    els.inputTopic6.value = state.step3.topic6;
+
+    els.topic4Options.querySelectorAll('.radio-card').forEach((card) => {
+      const input = card.querySelector('input');
+      const isMatch = Boolean(input && input.value === state.step3.topic4Status);
+      if (input) input.checked = isMatch;
+      card.classList.toggle('is-selected', isMatch);
+    });
+  } catch {
+    // Ignora rascunho corrompido ou bloqueado
+  }
+}
+
 /* ==================== PASSO 1: RENDERIZAÇÃO E EVENTOS ==================== */
 function updateProgressIndicators() {
   const answered = getAnsweredCount();
@@ -201,6 +291,7 @@ function updateProgressIndicators() {
 
   const remaining = TOTAL_QUESTIONS - answered;
   els.btnJumpUnanswered.disabled = remaining === 0;
+  els.btnClearStep1Answers.disabled = answered === 0;
 
   if (remaining === 0) {
     ensureTimestampIfComplete();
@@ -710,6 +801,7 @@ function handlePdfDownload() {
   const exportDate = state.completedAt || new Date();
   if (!state.completedAt) {
     state.completedAt = exportDate;
+    saveStateToStorage();
   }
 
   const giftScores = calculateGiftScores(state.answers);
@@ -730,8 +822,27 @@ function handlePdfDownload() {
   }
 }
 
+function handleClearStep1Answers() {
+  if (getAnsweredCount() === 0) return;
+
+  const confirmed = window.confirm(
+    'Tem certeza de que deseja apagar todas as respostas das 135 afirmações do Passo 1? Esta ação não pode ser desfeita.'
+  );
+  if (!confirmed) return;
+
+  state.answers = {};
+  state.completedAt = null;
+  state.onlyUnanswered = false;
+  els.filterUnanswered.checked = false;
+
+  saveStateToStorage();
+  renderStep1();
+  updatePdfButtonAvailability();
+}
+
 function handleResetAll() {
   if (!hasUserEnteredAnyData()) {
+    clearStateStorage();
     switchView('intro');
     return;
   }
@@ -753,6 +864,8 @@ function handleResetAll() {
     topic5: '',
     topic6: ''
   };
+
+  clearStateStorage();
 
   els.participantNameIntro.value = '';
   els.participantNameStep3.value = '';
@@ -784,14 +897,6 @@ function handleResetAll() {
 
 /* ==================== REGISTRO DE EVENTOS ==================== */
 function bindEvents() {
-  // Alerta nativo antes de fechar ou recarregar a página caso haja dados não salvos
-  window.addEventListener('beforeunload', (event) => {
-    if (hasUserEnteredAnyData()) {
-      event.preventDefault();
-      event.returnValue = '';
-    }
-  });
-
   // Navegação principal por abas
   els.navTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -799,13 +904,15 @@ function bindEvents() {
     });
   });
 
-  // Sincronização do nome opcional (apenas em memória)
+  // Sincronização do nome opcional (salvo localmente no navegador)
   els.participantNameIntro.addEventListener('input', (e) => {
     state.participantName = e.target.value;
+    saveStateToStorage();
   });
   els.participantNameStep3.addEventListener('input', (e) => {
     state.participantName = e.target.value;
     els.participantNameIntro.value = e.target.value;
+    saveStateToStorage();
   });
 
   els.btnStartQuestionnaire.addEventListener('click', () => {
@@ -832,6 +939,7 @@ function bindEvents() {
       }
     }
 
+    saveStateToStorage();
     updateProgressIndicators();
     renderBlockTabs();
     updatePdfButtonAvailability();
@@ -857,6 +965,7 @@ function bindEvents() {
     if (!tab) return;
     const raw = tab.dataset.block;
     state.currentBlock = raw === 'all' ? 'all' : Number(raw);
+    saveStateToStorage();
     renderStep1();
     window.scrollTo({ top: els.blockTabs.offsetTop - 130, behavior: 'smooth' });
   });
@@ -864,6 +973,7 @@ function bindEvents() {
   els.btnPrevBlock.addEventListener('click', () => {
     if (typeof state.currentBlock === 'number' && state.currentBlock > 0) {
       state.currentBlock -= 1;
+      saveStateToStorage();
       renderStep1();
       window.scrollTo({ top: els.blockTabs.offsetTop - 130, behavior: 'smooth' });
     }
@@ -872,6 +982,7 @@ function bindEvents() {
   els.btnNextBlock.addEventListener('click', () => {
     if (typeof state.currentBlock === 'number' && state.currentBlock < TOTAL_BLOCKS - 1) {
       state.currentBlock += 1;
+      saveStateToStorage();
       renderStep1();
       window.scrollTo({ top: els.blockTabs.offsetTop - 130, behavior: 'smooth' });
     }
@@ -885,6 +996,8 @@ function bindEvents() {
   els.btnJumpUnanswered.addEventListener('click', () => {
     jumpToFirstUnanswered();
   });
+
+  els.btnClearStep1Answers.addEventListener('click', handleClearStep1Answers);
 
   els.btnFinishStep1.addEventListener('click', () => {
     const answered = getAnsweredCount();
@@ -937,10 +1050,12 @@ function bindEvents() {
   // Passo 3 — Campos editáveis (Tópicos 2 a 6)
   els.inputTopic2.addEventListener('input', (e) => {
     state.step3.topic2 = e.target.value;
+    saveStateToStorage();
     updatePdfButtonAvailability();
   });
   els.inputTopic3.addEventListener('input', (e) => {
     state.step3.topic3 = e.target.value;
+    saveStateToStorage();
     updatePdfButtonAvailability();
   });
   els.topic4Options.addEventListener('change', (e) => {
@@ -950,18 +1065,22 @@ function bindEvents() {
         const input = card.querySelector('input');
         card.classList.toggle('is-selected', Boolean(input && input.checked));
       });
+      saveStateToStorage();
       updatePdfButtonAvailability();
     }
   });
   els.inputTopic4Notes.addEventListener('input', (e) => {
     state.step3.topic4Notes = e.target.value;
+    saveStateToStorage();
   });
   els.inputTopic5.addEventListener('input', (e) => {
     state.step3.topic5 = e.target.value;
+    saveStateToStorage();
     updatePdfButtonAvailability();
   });
   els.inputTopic6.addEventListener('input', (e) => {
     state.step3.topic6 = e.target.value;
+    saveStateToStorage();
     updatePdfButtonAvailability();
   });
 
@@ -1009,6 +1128,7 @@ function bindEvents() {
 
   /* ==================== INICIALIZAÇÃO ==================== */
   initStep3StaticPrompts();
+  restoreStateFromStorage();
   updateProgressIndicators();
   updatePdfButtonAvailability();
   bindEvents();

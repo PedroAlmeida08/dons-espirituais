@@ -156,7 +156,7 @@ function pdfSafe(input) {
   doc.setFontSize(8);
   doc.setTextColor(...COLOR_MUTED);
   doc.text(
-    pdfSafe('Registro único gerado localmente no dispositivo do participante. Nenhum resultado fica salvo na plataforma web.'),
+    pdfSafe('Documento gerado localmente no navegador do participante. Nenhum dado foi enviado ou armazenado em servidores.'),
     marginX + 4,
     cursorY + 17.5
   );
@@ -290,7 +290,7 @@ function pdfSafe(input) {
   renderReflectionBlock(3, STEP3_PROMPTS.topic3.prompt, step3.topic3);
 
   const topic4Combined = [
-    step3.topic4Status ? `Condição selecionada: ${step3.topic4Status}` : '',
+    step3.topic4Status ? `Situação selecionada: ${step3.topic4Status}` : '',
     step3.topic4Notes ? `Complemento: ${step3.topic4Notes}` : ''
   ]
     .filter(Boolean)

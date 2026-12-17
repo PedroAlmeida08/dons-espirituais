@@ -88,7 +88,7 @@
         <div class="alert-box__body">
           <h2 class="alert-box__title">Atenção</h2>
           <p>
-            Nenhum resultado é salvo nesta plataforma. Se você fechar ou recarregar a página sem baixar o PDF ao final, precisará refazer o questionário do zero.
+            Nenhum resultado é enviado ou salvo em nossos servidores. Seu progresso fica guardado apenas localmente no navegador deste aparelho para que você não perca as respostas ao fechar ou recarregar a página. Para guardar seu resultado de forma definitiva, baixe o PDF ao final.
           </p>
         </div>
       </div>
@@ -150,7 +150,7 @@
             />
             <p class="field-help">
               Usado exclusivamente para identificar o cabeçalho do seu PDF gerado no seu dispositivo.
-              <strong>Nenhum nome, resposta ou resultado é enviado ou guardado na plataforma.</strong>
+              <strong>Nenhum dado é enviado ou armazenado em servidores da plataforma.</strong>
             </p>
           </div>
 
@@ -182,6 +182,9 @@
             </label>
             <button type="button" class="btn btn--sm btn--outline" id="btn-jump-unanswered">
               Ir para próxima em branco
+            </button>
+            <button type="button" class="btn btn--sm btn--outline text-danger" id="btn-clear-step1-answers">
+              Apagar respostas
             </button>
           </div>
         </div>
@@ -429,10 +432,9 @@
         <div class="alert-box alert-box--warning mb-md">
           <div class="alert-box__icon" aria-hidden="true">!</div>
           <div class="alert-box__body">
-            <h3 class="alert-box__title">Salve o seu PDF antes de sair desta página!</h3>
+            <h3 class="alert-box__title">Salve o seu PDF ao concluir!</h3>
             <p class="mb-0">
-              Reforçamos que <strong>o seu resultado não fica armazenado na plataforma</strong>.
-              Salve agora o arquivo PDF no seu celular ou computador; caso contrário, ao fechar a aba você perderá o preenchimento e precisará refazer o teste do zero.
+              Seus dados não são enviados nem armazenados em servidores da plataforma — o rascunho permanece salvo apenas localmente neste navegador até que você clique em <strong>Limpar Tudo e Reiniciar do Zero</strong> ou limpe os dados do navegador.
             </p>
           </div>
         </div>
@@ -489,7 +491,7 @@
         <strong>Créditos e Inspiração:</strong> Essa página foi inspirada na metodologia de avaliação de dons espirituais de C. Peter Wagner (<em>Descubra Seus Dons Espirituais</em> / <em>Discover Your Spiritual Gifts</em>). Os textos foram reescritos e traduzidos para o português para fins de estudo. Recomendamos a aquisição do livro original para entender o estudo completo.
       </p>
       <p class="site-footer__privacy">
-        <strong>Política de Dados:</strong> Nenhum dado pessoal ou resultado é coletado, enviado ou armazenado.
+        <strong>Política de Dados:</strong> Nenhum dado pessoal ou resultado é coletado ou enviado a servidores. O progresso é salvo apenas localmente no navegador do usuário.
       </p>
     </div>
   </footer>
