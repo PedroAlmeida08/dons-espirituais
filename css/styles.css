@@ -1342,6 +1342,14 @@ body {
     grid-template-columns: 1fr;
   }
 
+  .intro-grid > .card {
+    height: auto;
+  }
+
+  .intro-grid > .card--subtle {
+    order: -1;
+  }
+
   .export-meta-preview {
     grid-template-columns: 1fr;
   }
