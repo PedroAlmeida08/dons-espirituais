@@ -120,39 +120,44 @@ function pdfSafe(input) {
 
   cursorY += 26.5;
 
-  // Quadro de metadados (Participante + Data e Horário + Status + Privacidade)
-  doc.setFillColor(...COLOR_SUBTLE_BG);
-  doc.setDrawColor(210, 204, 192);
-  doc.setLineWidth(0.3);
-  doc.roundedRect(marginX, cursorY, contentWidth, 21, 1.5, 1.5, 'FD');
-
+  // Quadro de metadados (cada informação em sua própria linha para evitar sobreposição com nomes longos)
   const displayName = participantName ? pdfSafe(participantName) : 'Não informado';
   const statusText =
     answeredCount === totalQuestions
       ? `Completo (${answeredCount}/${totalQuestions} afirmações)`
       : `Parcial (${answeredCount}/${totalQuestions} afirmações - questões em branco contadas como 0)`;
 
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9);
+  const nameLines = doc.splitTextToSize(displayName, contentWidth - 31);
+  const extraNameH = (nameLines.length - 1) * 4.3;
+  const metaBoxHeight = 26 + extraNameH;
+
+  doc.setFillColor(...COLOR_SUBTLE_BG);
+  doc.setDrawColor(210, 204, 192);
+  doc.setLineWidth(0.3);
+  doc.roundedRect(marginX, cursorY, contentWidth, metaBoxHeight, 1.5, 1.5, 'FD');
+
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9);
   doc.setTextColor(...COLOR_PRIMARY);
-  doc.text(pdfSafe('Participante:'), marginX + 4, cursorY + 6);
+  doc.text(pdfSafe('Participante:'), marginX + 4, cursorY + 5.8);
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(...COLOR_TEXT);
-  doc.text(displayName, marginX + 27, cursorY + 6);
+  doc.text(nameLines, marginX + 27, cursorY + 5.8);
 
   doc.setFont('helvetica', 'bold');
   doc.setTextColor(...COLOR_PRIMARY);
-  doc.text(pdfSafe('Data e Horário do Teste:'), marginX + 102, cursorY + 6);
-  doc.setFont('helvetica', 'bold');
+  doc.text(pdfSafe('Data e Horário do Teste:'), marginX + 4, cursorY + 11.4 + extraNameH);
   doc.setTextColor(...COLOR_ACCENT);
-  doc.text(pdfSafe(dt.human), marginX + 142, cursorY + 6);
+  doc.text(pdfSafe(dt.human), marginX + 46, cursorY + 11.4 + extraNameH);
 
   doc.setFont('helvetica', 'bold');
   doc.setTextColor(...COLOR_PRIMARY);
-  doc.text(pdfSafe('Preenchimento:'), marginX + 4, cursorY + 11.8);
+  doc.text(pdfSafe('Preenchimento:'), marginX + 4, cursorY + 17.0 + extraNameH);
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(...COLOR_TEXT);
-  doc.text(pdfSafe(statusText), marginX + 31, cursorY + 11.8);
+  doc.text(pdfSafe(statusText), marginX + 31, cursorY + 17.0 + extraNameH);
 
   doc.setFont('helvetica', 'italic');
   doc.setFontSize(8);
@@ -160,10 +165,10 @@ function pdfSafe(input) {
   doc.text(
     pdfSafe('Documento gerado localmente no navegador do participante. Nenhum dado foi enviado ou armazenado em servidores.'),
     marginX + 4,
-    cursorY + 17.5
+    cursorY + 22.6 + extraNameH
   );
 
-  cursorY += 26.5;
+  cursorY += metaBoxHeight + 5.5;
 
   /* ==================== PASSO 3 (TÓPICO 1): DOMINANTES E SECUNDÁRIOS ==================== */
   drawSectionHeading(
