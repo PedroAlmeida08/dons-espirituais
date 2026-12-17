@@ -149,7 +149,7 @@
   {
     id: 28,
     row: 'A',
-    text: 'Deus já me usou para revelar para outras pessoas coisas específicas aconteceriam e essas coisas realmente aconteceram.'
+    text: 'Deus já me usou para revelar para outras pessoas coisas específicas que aconteceriam e essas coisas realmente aconteceram.'
   },
   {
     id: 29,
@@ -174,7 +174,7 @@
   {
     id: 33,
     row: 'F',
-    text: 'Consigo motivar pessoas para que elas comecem a fazer o que tem que fazer.'
+    text: 'Consigo motivar pessoas para que elas comecem a fazer o que têm que fazer.'
   },
   {
     id: 34,
@@ -194,7 +194,7 @@
   {
     id: 37,
     row: 'J',
-    text: 'Me ofereço para cuidar de pessoas que enfrentavam necessidades físicas ou materiais.'
+    text: 'Me ofereço para cuidar de pessoas que enfrentam necessidades físicas ou materiais.'
   },
   {
     id: 38,
@@ -249,7 +249,7 @@
   {
     id: 48,
     row: 'U',
-    text: 'Levar um estilo de vida simples e desprendido ao dinheiro é, para mim, um desafio empolgante.'
+    text: 'Levar um estilo de vida simples e desapegado do dinheiro é, para mim, um desafio empolgante.'
   },
   {
     id: 49,
