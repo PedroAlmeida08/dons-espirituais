@@ -149,17 +149,17 @@
   {
     id: 28,
     row: 'A',
-    text: 'Por ação de Deus, já fui usado(a) para revelar a outros acontecimentos específicos que viriam a ocorrer e que de fato se cumpriram.'
+    text: 'Deus já me usou para revelar para outras pessoas coisas específicas aconteceriam e essas coisas realmente aconteceram.'
   },
   {
     id: 29,
     row: 'B',
-    text: 'Tenho tido satisfação em assumir a responsabilidade pelo cuidado e bem-estar espiritual de um grupo específico de cristãos.'
+    text: 'Tenho satisfação em assumir a responsabilidade pelo cuidado e bem-estar espiritual de um grupo específico de cristãos.'
   },
   {
     id: 30,
     row: 'C',
-    text: 'Sinto que consigo explicar de modo atual e relevante o ensino do Novo Testamento sobre a saúde e o ministério do Corpo de Cristo.'
+    text: 'Sinto que consigo explicar de modo atual e relevante o ensino do Novo Testamento sobre a saúde e a forma de funcionamento do Corpo de Cristo.'
   },
   {
     id: 31,
@@ -174,27 +174,27 @@
   {
     id: 33,
     row: 'F',
-    text: 'Consigo motivar pessoas com eficácia para que entrem em ação e realizem o que lhes cabe fazer.'
+    text: 'Consigo motivar pessoas para que elas comecem a fazer o que tem que fazer.'
   },
   {
     id: 34,
     row: 'G',
-    text: 'De tempos em tempos, consigo perceber com nitidez o Espírito de Deus repousando e agindo sobre determinadas pessoas.'
+    text: 'Às vezes, consigo perceber com nitidez o Espírito de Deus descendo sobre uma pessoa e agindo através dela.'
   },
   {
     id: 35,
     row: 'H',
-    text: 'Meus registros pessoais mostram que contribuo com bem mais do que dez por cento da minha renda para a obra do Senhor.'
+    text: 'Contribuo com bem mais do que dez por cento da minha renda para a obra do Senhor.'
   },
   {
     id: 36,
     row: 'I',
-    text: 'Outras pessoas já me disseram que meu auxílio as ajudou a se tornarem mais eficazes em seus próprios ministérios.'
+    text: 'Outras pessoas já me disseram que eu as ajudei a se tornarem mais eficazes em seus próprios ministérios.'
   },
   {
     id: 37,
     row: 'J',
-    text: 'Já me ofereci espontaneamente para assistir e cuidar de pessoas que enfrentavam necessidades físicas ou materiais.'
+    text: 'Me ofereço para cuidar de pessoas que enfrentavam necessidades físicas ou materiais.'
   },
   {
     id: 38,
@@ -204,12 +204,12 @@
   {
     id: 39,
     row: 'L',
-    text: 'Tenho compartilhado com alegria como Cristo me atraiu para Si, de uma forma que faz sentido para quem ainda não crê.'
+    text: 'Tenho compartilhado com alegria como Cristo me atraiu para Ele, de uma forma que faz sentido para quem ainda não crê.'
   },
   {
     id: 40,
     row: 'M',
-    text: 'Gosto de assumir a coordenação e a acolhida em refeições comunitárias, jantares ou encontros sociais da igreja.'
+    text: 'Gosto de assumir a coordenação em lanches comunitários, jantares ou encontros sociais da igreja.'
   },
   {
     id: 41,
@@ -219,7 +219,7 @@
   {
     id: 42,
     row: 'O',
-    text: 'Outros cristãos já seguiram minha condução porque confiaram na minha liderança.'
+    text: 'Outros cristãos já seguiram meu conselho porque confiaram na minha liderança.'
   },
   {
     id: 43,
@@ -234,12 +234,12 @@
   {
     id: 45,
     row: 'R',
-    text: 'Tenho alegria em orar por pessoas enfermas porque trago de antemão a convicção de que muitas delas serão curadas.'
+    text: 'Tenho alegria em orar por pessoas enfermas porque tenho a convicção de que muitas delas serão curadas.'
   },
   {
     id: 46,
     row: 'S',
-    text: 'Já comuniquei uma mensagem imediata de Deus ao Seu povo falando em um idioma que nunca aprendi.'
+    text: 'Já comuniquei aos outros uma mensagem vinda de Deus em um idioma que nunca aprendi.'
   },
   {
     id: 47,
@@ -249,17 +249,17 @@
   {
     id: 48,
     row: 'U',
-    text: 'Levar um estilo de vida simples e despojado é, para mim, um desafio empolgante.'
+    text: 'Levar um estilo de vida simples e desprendido ao dinheiro é, para mim, um desafio empolgante.'
   },
   {
     id: 49,
     row: 'V',
-    text: 'Outras pessoas já notaram que lido com o fato de não ser casado(a) com muito mais serenidade e desapego do que a maioria.'
+    text: 'Outras pessoas já notaram que lido com o fato de não ser casado(a) com muito mais tranquilidade e desapego do que a maioria.'
   },
   {
     id: 50,
     row: 'W',
-    text: 'Quando recebo um pedido urgente de oração, intercedo por aquela necessidade durante vários dias seguidos, no mínimo.'
+    text: 'Quando recebo um pedido urgente de oração, intercedo por aquela necessidade durante vários dias seguidos.'
   },
   {
     id: 51,
@@ -279,7 +279,7 @@
   {
     id: 54,
     row: 'AA',
-    text: 'Percebo intuitivamente o que deve acontecer a seguir durante um momento de culto e adoração.'
+    text: 'Durante um momento de culto e adoração sei, intuitivamente, como conduzir esses momentos.'
   },
 
   // Ciclo 3 (55 a 81 — Linhas A a AA)
