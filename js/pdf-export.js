@@ -181,12 +181,21 @@
 
         const isTied = Boolean(gift.isTiedScore);
         const maxPossible = gift.maxPossible || 15;
-        const defLines = doc.splitTextToSize(pdfSafe(gift.definition), contentWidth);
-        const refs = Array.isArray(gift.references) ? gift.references.join(', ') : '';
-        const refText = `Referências bíblicas: ${refs}`;
-        const refLines = doc.splitTextToSize(pdfSafe(refText), contentWidth);
 
-        const blockHeight = 5 + defLines.length * 4.2 + 1.5 + refLines.length * 3.8 + 5.5;
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9);
+        const defLines = doc.splitTextToSize(pdfSafe(gift.definition), contentWidth);
+
+        const refs = Array.isArray(gift.references)
+          ? gift.references.join(', ')
+          : String(gift.references || '').trim();
+        const refText = refs ? `Referências bíblicas: ${refs}` : '';
+        doc.setFont('helvetica', 'italic');
+        doc.setFontSize(8);
+        const refLines = refText ? doc.splitTextToSize(pdfSafe(refText), contentWidth) : [];
+
+        const refBlockHeight = refLines.length > 0 ? 1.5 + refLines.length * 3.8 : 0;
+        const blockHeight = 5 + defLines.length * 4.2 + refBlockHeight + 5.5;
         ensureSpace(blockHeight);
 
         doc.setFont('times', 'bold');
@@ -207,13 +216,16 @@
         doc.setFontSize(9);
         setColor(COLOR_BODY);
         doc.text(defLines, marginX, y);
-        y += defLines.length * 4.2 + 1.5;
+        y += defLines.length * 4.2;
 
-        doc.setFont('helvetica', 'italic');
-        doc.setFontSize(8);
-        setColor(COLOR_MUTED);
-        doc.text(refLines, marginX, y);
-        y += refLines.length * 3.8;
+        if (refLines.length > 0) {
+          y += 1.5;
+          doc.setFont('helvetica', 'italic');
+          doc.setFontSize(8);
+          setColor(COLOR_MUTED);
+          doc.text(refLines, marginX, y);
+          y += refLines.length * 3.8;
+        }
 
         if (index < gifts.length - 1) {
           y += 3;
@@ -242,44 +254,67 @@
     drawSectionHeader('Passo 3  ·  Tópicos 2 a 6', 'Análise de Dons e Ministérios');
 
     const safeStep3 = step3 || {};
+    const topic4Notes = (safeStep3.topic4Notes || '').trim();
+    const topic4Lines = [`Situação selecionada: ${safeStep3.topic4Status || '(Não selecionada)'}`];
+    if (topic4Notes) {
+      topic4Lines.push(`Observações: ${topic4Notes}`);
+    }
+
     const topicBlocks = [
       {
-        title: STEP3_PROMPTS.topic2,
+        heading: `${STEP3_PROMPTS.topic2.number}. ${STEP3_PROMPTS.topic2.title}`,
+        prompt: STEP3_PROMPTS.topic2.prompt,
         body: (safeStep3.topic2 || '').trim() || '(Não preenchido)'
       },
       {
-        title: STEP3_PROMPTS.topic3,
+        heading: `${STEP3_PROMPTS.topic3.number}. ${STEP3_PROMPTS.topic3.title}`,
+        prompt: STEP3_PROMPTS.topic3.prompt,
         body: (safeStep3.topic3 || '').trim() || '(Não preenchido)'
       },
       {
-        title: STEP3_PROMPTS.topic4,
-        body: [
-          `Situação selecionada: ${safeStep3.topic4Choice || '(Não selecionada)'}`,
-          `Observações: ${(safeStep3.topic4Notes || '').trim() || '(Sem observações adicionais)'}`
-        ].join('\n')
+        heading: `${STEP3_PROMPTS.topic4.number}. ${STEP3_PROMPTS.topic4.title}`,
+        prompt: STEP3_PROMPTS.topic4.prompt,
+        body: topic4Lines.join('\n')
       },
       {
-        title: STEP3_PROMPTS.topic5,
+        heading: `${STEP3_PROMPTS.topic5.number}. ${STEP3_PROMPTS.topic5.title}`,
+        prompt: STEP3_PROMPTS.topic5.prompt,
         body: (safeStep3.topic5 || '').trim() || '(Não preenchido)'
       },
       {
-        title: STEP3_PROMPTS.topic6,
+        heading: `${STEP3_PROMPTS.topic6.number}. ${STEP3_PROMPTS.topic6.title}`,
+        prompt: STEP3_PROMPTS.topic6.prompt,
         body: (safeStep3.topic6 || '').trim() || '(Não preenchido)'
       }
     ];
 
     topicBlocks.forEach((topic, idx) => {
-      const titleLines = doc.splitTextToSize(pdfSafe(topic.title), contentWidth);
-      const bodyLines = doc.splitTextToSize(pdfSafe(topic.body), contentWidth - 4);
-      const headerHeight = titleLines.length * 4.5 + 2.5;
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9.5);
+      const titleLines = doc.splitTextToSize(pdfSafe(topic.heading), contentWidth);
 
+      doc.setFont('helvetica', 'italic');
+      doc.setFontSize(8.5);
+      const promptLines = doc.splitTextToSize(pdfSafe(topic.prompt), contentWidth);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+      const bodyLines = doc.splitTextToSize(pdfSafe(topic.body), contentWidth - 4);
+
+      const headerHeight = titleLines.length * 4.5 + 1.2 + promptLines.length * 4.0 + 2.5;
       ensureSpace(headerHeight + Math.min(bodyLines.length, 3) * 4.4 + 6);
 
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(9.5);
       setColor(COLOR_INK);
       doc.text(titleLines, marginX, y);
-      y += titleLines.length * 4.5 + 2.5;
+      y += titleLines.length * 4.5 + 1.2;
+
+      doc.setFont('helvetica', 'italic');
+      doc.setFontSize(8.5);
+      setColor(COLOR_MUTED);
+      doc.text(promptLines, marginX, y);
+      y += promptLines.length * 4.0 + 2.5;
 
       let lineIdx = 0;
       while (lineIdx < bodyLines.length) {
