@@ -292,7 +292,7 @@ body {
 /* Seção inicial */
 .intro-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 1.5rem;
   align-items: stretch;
 }
@@ -300,7 +300,23 @@ body {
 .intro-grid > .card {
   display: flex;
   flex-direction: column;
-  height: 100%;
+}
+
+/* Desktop: duas colunas de mesmo tamanho (Como funciona à esquerda, Recomendações à direita) */
+@media (min-width: 901px) {
+  .intro-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .intro-grid > .card--how {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .intro-grid > .card--tips {
+    grid-column: 2;
+    grid-row: 1;
+  }
 }
 
 .intro-grid .cta-row {
@@ -1340,14 +1356,6 @@ body {
   .clusters-grid,
   .export-final-grid {
     grid-template-columns: 1fr;
-  }
-
-  .intro-grid > .card {
-    height: auto;
-  }
-
-  .intro-grid > .card--subtle {
-    order: -1;
   }
 
   .export-meta-preview {
