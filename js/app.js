@@ -708,17 +708,24 @@ function bindEvents() {
     switchView('step1');
   });
 
-  // Seleção de notas nas afirmações (delegação de eventos)
+  // Seleção/desmarcação de notas nas afirmações (delegação de eventos)
   els.questionsContainer.addEventListener('click', (e) => {
     const btn = e.target.closest('.scale-btn');
     if (!btn) return;
 
     const qId = Number(btn.dataset.qid);
     const score = Number(btn.dataset.score);
-    state.answers[qId] = score;
+    const alreadySelected =
+      Object.prototype.hasOwnProperty.call(state.answers, qId) && state.answers[qId] === score;
 
-    if (getAnsweredCount() === TOTAL_QUESTIONS && !state.completedAt) {
-      state.completedAt = new Date();
+    if (alreadySelected) {
+      delete state.answers[qId];
+      state.completedAt = null;
+    } else {
+      state.answers[qId] = score;
+      if (getAnsweredCount() === TOTAL_QUESTIONS && !state.completedAt) {
+        state.completedAt = new Date();
+      }
     }
 
     updateProgressIndicators();
@@ -729,9 +736,9 @@ function bindEvents() {
     } else {
       const card = document.getElementById(`q-card-${qId}`);
       if (card) {
-        card.classList.add('is-answered');
+        card.classList.toggle('is-answered', !alreadySelected);
         card.querySelectorAll('.scale-btn').forEach((b) => {
-          const selected = Number(b.dataset.score) === score;
+          const selected = !alreadySelected && Number(b.dataset.score) === score;
           b.classList.toggle('is-selected', selected);
           b.setAttribute('aria-pressed', selected ? 'true' : 'false');
         });
