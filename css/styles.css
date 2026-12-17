@@ -292,15 +292,19 @@ body {
 /* Seção inicial */
 .intro-grid {
   display: grid;
-  grid-template-columns: 1.2fr 0.95fr;
+  grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
-  align-items: start;
+  align-items: stretch;
 }
 
-.intro-sidebar {
+.intro-grid > .card {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  height: 100%;
+}
+
+.intro-grid .cta-row {
+  margin-top: auto;
 }
 
 .steps-overview {
