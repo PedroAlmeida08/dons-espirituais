@@ -11,16 +11,6 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <!-- Barra superior de privacidade e não armazenamento -->
-  <div class="privacy-topbar" role="region" aria-label="Aviso de privacidade">
-    <div class="container privacy-topbar__inner">
-      <span class="privacy-topbar__badge">Privacidade Total</span>
-      <p class="privacy-topbar__text">
-        <strong>Nenhum resultado é salvo nesta plataforma.</strong> Se você fechar ou recarregar a página sem baixar o PDF ao final, precisará refazer o questionário do zero.
-      </p>
-    </div>
-  </div>
-
   <!-- Cabeçalho principal -->
   <header class="site-header">
     <div class="container site-header__inner">
@@ -28,13 +18,12 @@
         <span class="brand__eyebrow">Ferramenta de Autoavaliação e Discernimento Ministerial</span>
         <h1 class="brand__title">Questionário de Dons Espirituais</h1>
         <p class="brand__subtitle">
-          Livremente inspirado na metodologia do <em>Questionário e Gráfico Modificado de C. Peter Wagner</em>
-          (obra <em>Descubra Seus Dons Espirituais</em>)
+          Livremente inspirado na metodologia de C. Peter Wagner no livro "Descubra Seus Dons Espirituais"
         </p>
       </div>
       <div class="header-actions">
         <button type="button" class="btn btn--outline" id="btn-open-glossary">
-          Glossário dos 28 Dons
+          Dicionário de Dons Espirituais
         </button>
       </div>
     </div>
@@ -96,11 +85,9 @@
       <div class="alert-box alert-box--warning" role="alert">
         <div class="alert-box__icon" aria-hidden="true">!</div>
         <div class="alert-box__body">
-          <h2 class="alert-box__title">Atenção antes de começar: seus dados não ficam salvos</h2>
+          <h2 class="alert-box__title">Atenção</h2>
           <p>
-            Esta página funciona <strong>100% na memória temporária da sua aba atual</strong>, sem banco de dados, sem cookies e sem armazenamento local.
-            Ao concluir o questionário e a reflexão, <strong>baixe o arquivo PDF</strong> com o seu resultado (que registrará a data e o horário da realização).
-            Caso saia da página sem salvar o PDF, todas as respostas serão apagadas e será necessário refazer o teste desde a pergunta 1.
+            Nenhum resultado é salvo nesta plataforma. Se você fechar ou recarregar a página sem baixar o PDF ao final, precisará refazer o questionário do zero.
           </p>
         </div>
       </div>
@@ -108,20 +95,20 @@
       <div class="intro-grid">
         <article class="card">
           <h2 class="card__title">Como funciona esta avaliação</h2>
-          <ol class="steps-overview">
+          <ul class="steps-overview">
             <li>
-              <strong>Passo 1 — 135 Afirmações Práticas:</strong>
-              Avalie em que medida cada frase corresponde à sua vivência real usando a escala de <strong>0 a 3 pontos</strong>.
+              <strong>Passo 1:</strong>
+              Avalie, em uma escala de 0 a 3, o quanto você se identifica com cada uma das afirmações.
             </li>
             <li>
-              <strong>Passo 2 — Gráfico Modificado de Wagner (Automático):</strong>
-              A plataforma distribui e soma automaticamente suas respostas nas <strong>27 linhas de dons (A até AA)</strong>, com pontuação de 0 a 15 em cada dom.
+              <strong>Passo 2:</strong>
+              A plataforma irá distribuir e somar automaticamente suas respostas entre os 27 dons abordados nesse questionário.
             </li>
             <li>
-              <strong>Passo 3 — Análise de Dons e Ministérios:</strong>
-              O <strong>Tópico 1</strong> (Dons Dominantes e Secundários) é preenchido automaticamente, e você poderá responder aos <strong>Tópicos 2 a 6</strong> diretamente na página antes de baixar seu relatório completo em <strong>PDF datado</strong>.
+              <strong>Passo 3:</strong>
+              Observe seus Dons Dominantes e Secundários. Responda aos Tópicos 2 a 6 diretamente na página antes de baixar seu relatório completo em PDF.
             </li>
-          </ol>
+          </ul>
 
           <div class="participant-box">
             <label for="participant-name" class="field-label">
@@ -133,7 +120,6 @@
               class="text-input"
               maxlength="100"
               autocomplete="off"
-              placeholder="Ex.: João Silva"
             />
             <p class="field-help">
               Usado exclusivamente para identificar o cabeçalho do seu PDF gerado no seu dispositivo.
@@ -146,7 +132,7 @@
               Iniciar Passo 1 (Perguntas 1 a 135)
             </button>
             <button type="button" class="btn btn--ghost" id="btn-intro-glossary">
-              Consultar Glossário dos 28 Dons
+              Dicionário de Dons Espirituais
             </button>
           </div>
         </article>
@@ -157,7 +143,7 @@
             <ul class="bullet-list">
               <li>
                 <strong>Responda pela experiência real, não pelo ideal:</strong>
-                Não marque o que você acha que <em>deveria</em> viver ou o que <em>gostaria</em> que acontecesse no futuro. Avalie com sinceridade sua trajetória até hoje.
+                Não marque o que você acha que deveria viver ou o que gostaria de viver no futuro. Avalie com sinceridade e marque o que você vive hoje.
               </li>
               <li>
                 <strong>Confie na primeira impressão honesta:</strong>
@@ -165,30 +151,17 @@
               </li>
               <li>
                 <strong>Ponto de partida, não veredito final:</strong>
-                Os dons com maior pontuação indicam um excelente ponto de partida para oração, estudo bíblico, experimentação prática e confirmação junto ao Corpo de Cristo.
+                Os dons com maior pontuação indicam um excelente ponto de partida para que você ore sobre eles e busque entendê-los melhor. Não será um resultado de um teste que vai definir o que você pode ou não fazer em Cristo.
               </li>
               <li>
-                <strong>Novos convertidos ou jovens na fé:</strong>
+                <strong>Novos convertidos ou novos na fé:</strong>
                 Se você tem pouca vivência ministerial acumulada, encare o resultado com leveza e refaça a avaliação futuramente conforme novas experiências surgirem.
               </li>
               <li>
                 <strong>Nota sobre os 28 dons:</strong>
-                O glossário apresenta <strong>28 dons espirituais</strong>, porém o questionário avalia <strong>27 dons</strong> (o dom de <em>Martírio</em> consta no glossário para estudo, mas não é pontuado nas 135 questões).
+                O dicionário apresenta 28 dons espirituais, porém o questionário avalia 27 dons (o dom de <em>Martírio</em> consta no dicionário para estudo, mas não é avaliado nas 135 questões).
               </li>
             </ul>
-          </article>
-
-          <article class="card card--attribution">
-            <h3 class="card__subtitle">Inspiração e Créditos Bibliográficos</h3>
-            <p>
-              Esta aplicação é uma ferramenta educacional independente e sem fins lucrativos, livremente inspirada na metodologia do
-              <strong>Questionário Modificado de C. Peter Wagner</strong> (desenvolvido originalmente a partir dos estudos de <strong>Richard F. Houts</strong>),
-              apresentada no livro <em>Descubra Seus Dons Espirituais</em> (<em>Discover Your Spiritual Gifts</em>).
-            </p>
-            <p class="mb-0">
-              Todos os textos das afirmações e verbetes desta plataforma foram reescritos com redação própria em português para fins de estudo pessoal e comunitário.
-              Recomendamos fortemente a leitura integral da obra original de C. Peter Wagner para aprofundamento teológico e ministerial.
-            </p>
           </article>
         </aside>
       </div>
@@ -519,25 +492,23 @@
   <footer class="site-footer">
     <div class="container site-footer__inner">
       <p class="site-footer__credits">
-        <strong>Créditos e Inspiração:</strong> Aplicação web educacional independente inspirada na metodologia de avaliação de dons espirituais de
-        <strong>C. Peter Wagner</strong> (<em>Descubra Seus Dons Espirituais</em> / <em>Discover Your Spiritual Gifts</em>, Questionário Modificado de Wagner-Houts).
-        Textos reescritos em português para fins de estudo. Recomendamos a aquisição do livro original para estudo completo.
+        <strong>Créditos e Inspiração:</strong> Essa página foi inspirada na metodologia de avaliação de dons espirituais de C. Peter Wagner (<em>Descubra Seus Dons Espirituais</em> / <em>Discover Your Spiritual Gifts</em>). Os textos foram reescritos e traduzidos para o português para fins de estudo. Recomendamos a aquisição do livro original para entender o estudo completo.
       </p>
       <p class="site-footer__privacy">
-        <strong>Política de Dados:</strong> 100% executado localmente no seu navegador • Nenhum dado pessoal ou resultado é coletado, transmitido ou salvo.
+        <strong>Política de Dados:</strong> Nenhum dado pessoal ou resultado é coletado, enviado ou armazenado.
       </p>
     </div>
   </footer>
 
-  <!-- Modal / Gaveta do Glossário dos 28 Dons -->
+  <!-- Modal / Gaveta do Dicionário de Dons Espirituais -->
   <div class="modal-backdrop" id="glossary-modal" hidden aria-hidden="true">
     <div class="modal-drawer" role="dialog" aria-modal="true" aria-labelledby="glossary-modal-title">
       <div class="modal-drawer__header">
         <div>
           <span class="section-eyebrow">Referência Conceitual e Bíblica</span>
-          <h2 id="glossary-modal-title" class="modal-drawer__title">Glossário dos 28 Dons Espirituais</h2>
+          <h2 id="glossary-modal-title" class="modal-drawer__title">Dicionário de Dons Espirituais</h2>
         </div>
-        <button type="button" class="btn-close" id="btn-close-glossary" aria-label="Fechar glossário">
+        <button type="button" class="btn-close" id="btn-close-glossary" aria-label="Fechar dicionário">
           &times;
         </button>
       </div>
@@ -548,7 +519,7 @@
           id="glossary-search"
           class="text-input"
           placeholder="Buscar dom pelo nome, palavra-chave ou referência bíblica..."
-          aria-label="Buscar no glossário"
+          aria-label="Buscar no dicionário"
         />
       </div>
 

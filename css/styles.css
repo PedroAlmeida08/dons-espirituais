@@ -79,39 +79,6 @@ body {
 .text-muted { color: var(--text-secondary); }
 .text-danger { color: var(--danger) !important; }
 
-/* Barra superior de privacidade */
-.privacy-topbar {
-  background-color: #7c2d12;
-  color: #fff7ed;
-  font-size: 0.88rem;
-  padding: 0.55rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-.privacy-topbar__inner {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-
-.privacy-topbar__badge {
-  background-color: #fed7aa;
-  color: #7c2d12;
-  font-weight: 700;
-  font-size: 0.74rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 0.15rem 0.55rem;
-  border-radius: 999px;
-  flex-shrink: 0;
-}
-
-.privacy-topbar__text {
-  margin: 0;
-  line-height: 1.4;
-}
-
 /* Cabeçalho */
 .site-header {
   background-color: var(--bg-surface);
@@ -336,20 +303,21 @@ body {
   gap: 1.25rem;
 }
 
-.steps-overview,
+.steps-overview {
+  list-style: none;
+  padding-left: 0;
+  margin: 0 0 1.25rem 0;
+}
+
 .bullet-list {
   padding-left: 1.25rem;
-  margin: 0 0 1.25rem 0;
+  margin: 0;
 }
 
 .steps-overview li,
 .bullet-list li {
   margin-bottom: 0.65rem;
   font-size: 0.95rem;
-}
-
-.bullet-list {
-  margin-bottom: 0;
 }
 
 .participant-box {
